@@ -1,14 +1,18 @@
 # Arithmetic Drill
 
-[Play solo](https://ibsi6.github.io/arithmetic-drill/) · [Race friends](https://ibsi6.github.io/arithmetic-drill/#multi) · [Try the sounds](https://ibsi6.github.io/arithmetic-drill/#sounds)
+[Play solo](https://ibsi6.github.io/arithmetic-drill/) · [Free-for-all](https://ibsi6.github.io/arithmetic-drill/#multi) · [Team tug-of-war](https://ibsi6.github.io/arithmetic-drill/#teams) · [Preview the click](https://ibsi6.github.io/arithmetic-drill/#sounds)
 
-Typing a correct answer advances the question automatically. Each solve earns one point. Combos change the effects and sounds only.
+Typing a correct answer advances the question automatically. Each solve earns one point. Combos change the visual effects and click pitch only.
 
 ## Race friends
 
-1. Choose **Multiplayer**, enter a name, choose a race length and create a room.
+1. Choose **Multiplayer**, enter a name, choose a game mode and length, and create a private room.
 2. Copy the invite link or share the eight-character code privately. Keep the host tab open and wait for everyone to join.
-3. Start the countdown. Two to six players see the same ordered problems and finish on the same clock. Choose **Rematch** for a fresh set.
+3. Start the countdown. Two to eight players see the same ordered problems and finish on the same clock. Choose **Rematch** for a fresh set.
+
+**Free-for-all** awards one point per correct answer. The highest score when time runs out wins.
+
+**Team tug-of-war** assigns players to Blue or Pink. Choose a side or let the host move players with the arrows. Each correct answer moves the tractors one notch toward your side. Get 10 pulls ahead to win immediately, or be ahead at the buzzer. Equal scores at the buzzer are a draw. Each side needs at least one player. Teams may be uneven. Everyone uses the same seed regardless of team.
 
 All four operations have equal odds. Each player advances at their own speed. The first five solves establish a personal rolling average. To extend your streak, solve the next problem strictly faster than the previous five solves on average, without deleting or replacing a digit. A miss resets your streak. Every solve enters the next average. Race history stays in memory and never trains your solo model. You can export your last race before you leave or start a rematch.
 
@@ -20,8 +24,8 @@ Solo has independent settings, a median-based combo and optional adaptive sampli
 
 To use your own music, choose **Music pulse & beatmaps** and load a local beatmap archive. Music files remain on your device.
 
-## Sounds
+## Click sound
 
-Try the full set, compare milestones or pick a normal hit with the **+** button. The first special hits are 3× and 5×. From 10× onward, each multiple of ten gets a special cue. The sound palette cycles with a pitch lift on longer streaks. Sound settings are local.
+The game plays a single click on each correct answer. The same sample rises in pitch with the combo, then returns to its base pitch when the streak breaks. Use **Sounds** to try the progression, set volume or mute the click. Preferences stay in this browser.
 
-Combo effects were edited from Kenney’s [Interface Sounds](https://kenney.nl/assets/interface-sounds), [Digital Audio](https://kenney.nl/assets/digital-audio), [UI Audio](https://kenney.nl/assets/ui-audio) and [Impact Sounds](https://kenney.nl/assets/impact-sounds) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The game loads [PeerJS](https://github.com/peers/peerjs) for internet rooms.
+The click is edited from Kenney’s [Interface Sounds](https://kenney.nl/assets/interface-sounds), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The game loads [PeerJS](https://github.com/peers/peerjs) for internet rooms.
