@@ -355,7 +355,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
 .blue-fill{left:0;width:var(--split);background:linear-gradient(90deg,#0d95fa,#69f6ff);border-radius:10px 0 0 10px;box-shadow:0 0 9px #26c7ffaf,0 0 26px #089aff80;transition:width 150ms ease-out}
 .pink-fill{left:var(--split);right:0;background:linear-gradient(90deg,#ff9bda,#df46b0);border-radius:0 10px 10px 0;box-shadow:0 0 9px #ff6aceaa,0 0 26px #fb26bb73;transition:left 150ms ease-out}
 .bar-center{left:calc(50% - 1px);width:2px;background:#fff9;transform:scaleY(2.2)}
-.bar-ticks{inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1.5px),#0005 calc(5% - 1.5px) 5%);border-radius:8px}
+.bar-ticks{inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--tick,5%) - 1.5px),#0005 calc(var(--tick,5%) - 1.5px) var(--tick,5%));border-radius:8px}
 #pull-meter .bar-cursor{top:-4px;bottom:-4px;width:4px;left:var(--split);transform:translateX(-50%);background:white;box-shadow:0 0 5px #fff,0 0 13px #fff9;border-radius:4px;transition:left 150ms ease-out}
 .tug-hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;font-size:clamp(.8rem,1.42vw,1rem);padding:0 2%}
 .tug-hud strong{font-size:1.36em}
@@ -477,6 +477,48 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
 #pulse-controls #room-mute{font-size:inherit;background:#f2f0ff;color:#161531;border-color:transparent;min-width:8em}
 #pulse-controls #room-mute:enabled:hover{background:white}
 @media(max-width:420px){#lobby #add-room-songs{padding:6px 8px;font-size:.78rem}#room-listener label{gap:5px}#room-listener{font-size:.78rem}.room-music-heading strong{font-size:.86rem}}
+
+#setup #multi-pane>p:first-child{margin:0 0 15px;color:#53505e;font-size:.9rem}
+#setup #host-field{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 12px}
+#setup-questions{grid-column:1/-1}
+#question-fields{font-size:.89rem;margin:1px 0;color:#252433}
+#question-fields label,#race-form #question-fields label{margin:0;display:flex;align-items:center;gap:7px;font-size:.855rem;font-weight:550}
+#question-fields input[type=checkbox]{appearance:auto;width:16px;height:16px;margin:0;padding:0;accent-color:#6944bc;cursor:pointer}
+.q-heading,#race-pulls-row,.q-mix,.q-summary-head,#editor-time #race-time,.q-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.q-heading{padding-top:12px;border-top:1px solid #dbd9e4;margin-top:11px}
+.q-heading strong,.q-summary-head strong{font-size:.93rem;letter-spacing:-.012em;margin-right:auto}
+#question-fields button.link,#lobby #edit-questions{font-size:.805rem}
+#race-pulls-row,#editor-time #race-time{margin-top:7px}
+#race-pulls-row label,.q-mix label,#editor-time label{margin-right:auto!important}
+#pull-unit{font-size:.83rem;color:#5f5d6c}
+.q-family{margin:13px 0}
+.q-checks{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.q-checks label{cursor:pointer}
+.q-range{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 20px minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px;margin-top:7px;color:#696673;font-size:.82rem}
+.q-range b{text-align:center;color:#4b485a;font-size:1.07rem}
+#question-fields .q-range input,#question-fields #race-pull-limit{border:1px solid #c6c5ce;border-radius:6px;color:#24222c;background:white;width:100%;min-width:0;display:block;padding:6px 3px;text-align:center;line-height:1.2;font-size:.91rem;font-variant-numeric:tabular-nums}
+#question-fields #race-pull-limit{width:5em}
+#question-fields .q-range input:disabled{background:#eeedf4;color:#868393;border-color:#dedce5}
+#lobby #question-fields select,#race-form #question-fields select{border:1px solid #c6c5ce;border-radius:6px;background:white;width:auto;max-width:100%;padding:6px 8px;font-size:.86rem}
+#lobby #question-help,#setup #question-help{font-size:.79rem;color:#605d6f;line-height:1.4;margin:9px 0 0}
+#lobby #question-brief{border-top:1px solid #dbd9e4;margin:11px 0 15px;padding-top:11px}
+#question-summary{font-size:.86rem;margin-top:5px;font-weight:550}
+#question-bounds{font-size:.8rem;color:#555365;margin-top:4px;line-height:1.5;white-space:pre-line}
+#lobby #question-editor{border-block:1px solid #d7d5df;margin:10px 0;padding:8px 0 15px}
+.q-actions{margin-top:14px}
+#lobby #apply-questions{font-size:.85rem}
+#question-error,#race-error{font-size:.85rem;margin:12px 0 0}
+#setup .race-tips{margin:12px 0 0}
+#setup .race-tips p{font-size:.83rem;color:#575563}
+#multi-pane #race-audio-note{margin-bottom:0}
+#setup #race-form #room-submit{margin-top:13px}
+@media(max-width:450px){
+ .q-range{gap:4px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 13px minmax(0,1fr) auto minmax(0,1fr)}
+ .q-checks{column-gap:21px}
+ #question-fields .q-range input,#question-fields #race-pull-limit{font-size:1rem;padding-inline:0}
+ #question-fields label,#race-form #question-fields label{font-size:.81rem;gap:5px}
+ .q-heading{gap:9px}
+}
 </style>
 </head>
 <body>
@@ -490,11 +532,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
       <button id="visuals-tab" type="button" aria-pressed="false">Visuals</button>
     </nav>
     <div id="multi-pane" hidden>
-      <p>Invite up to seven friends to a private room. Everyone gets the same questions in the same order.</p>
-      <div class="rules">
-        <b>Build a combo</b>
-        <p>Your first five solves set the pace. After that, beat the average of your last five solves without deleting a digit. The target updates after every answer.</p>
-      </div>
+      <p>Invite up to seven friends. Everyone gets the same questions in the same order.</p>
       <form id="race-form" autocomplete="off">
         <label for="player-name">Display name</label>
         <input id="player-name" maxlength="20" placeholder="Your name" autocapitalize="words" required>
@@ -509,15 +547,67 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
         <div id="host-field">
           <div><label for="race-mode">Game mode</label>
           <select id="race-mode"><option value="ffa">Free-for-all</option><option value="teams">Team tug-of-war</option></select></div>
-          <div><label for="race-duration">Race length</label>
-          <select id="race-duration"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="300">5 minutes</option></select></div>
+          <div id="setup-time"><div id="race-time"><label for="race-duration">Race length</label>
+          <select id="race-duration"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></div></div>
           <div id="mode-description">Every correct answer earns one point. Highest score wins.</div>
+          <div id="setup-questions"><div id="question-fields">
+  <div id="editor-time"></div>
+  <div id="race-pulls-row" hidden>
+    <label for="race-pull-limit">Winning lead</label>
+    <input id="race-pull-limit" inputmode="numeric" maxlength="4" value="10" aria-describedby="pull-unit">
+    <span id="pull-unit">pulls</span>
+  </div>
+  <div class="q-heading">
+    <strong>Questions</strong>
+    <button type="button" class="link" id="copy-solo-settings">Use solo settings</button>
+    <button type="button" class="link" id="reset-questions">Reset</button>
+  </div>
+  <div class="q-family">
+    <div class="q-checks">
+      <label><input type="checkbox" id="race-addition" checked>Addition</label>
+      <label><input type="checkbox" id="race-subtraction" checked>Subtraction</label>
+    </div>
+    <div class="q-range" id="race-sums">
+      <input id="race-a1" aria-label="Minimum first addend" value="2" inputmode="numeric" maxlength="4"> to
+      <input id="race-a2" aria-label="Maximum first addend" value="100" inputmode="numeric" maxlength="4">
+      <b>+</b>
+      <input id="race-b1" aria-label="Minimum second addend" value="2" inputmode="numeric" maxlength="4"> to
+      <input id="race-b2" aria-label="Maximum second addend" value="100" inputmode="numeric" maxlength="4">
+    </div>
+  </div>
+  <div class="q-family">
+    <div class="q-checks">
+      <label><input type="checkbox" id="race-multiplication" checked>Multiplication</label>
+      <label><input type="checkbox" id="race-division" checked>Division</label>
+    </div>
+    <div class="q-range" id="race-products">
+      <input id="race-c1" aria-label="Minimum first factor" value="2" inputmode="numeric" maxlength="4"> to
+      <input id="race-c2" aria-label="Maximum first factor" value="12" inputmode="numeric" maxlength="4">
+      <b>×</b>
+      <input id="race-d1" aria-label="Minimum second factor" value="2" inputmode="numeric" maxlength="4"> to
+      <input id="race-d2" aria-label="Maximum second factor" value="100" inputmode="numeric" maxlength="4">
+    </div>
+  </div>
+  <div class="q-mix">
+    <label for="race-mix">Sampling</label>
+    <select id="race-mix">
+      <option value="operations" selected>Equal per operation</option>
+      <option value="problems">Equal per problem</option>
+    </select>
+  </div>
+  <p id="question-help">Subtraction reverses sums. Division reverses products and always gives a whole number.</p>
+</div>
+</div>
         </div>
         <p class="error" id="race-error" role="alert" hidden></p>
         <button class="primary" type="submit" id="room-submit">Create room</button>
       </form>
-      <p class="fine">All four operations have equal odds. Races stay out of your practice log and adaptive model. Players see your name, side, score and streaks. Anyone with the link or code can join before the start.</p>
-      <p class="fine" id="race-audio-note">Hosts can share a race song in the lobby. Music selected below plays only on your device.</p>
+      <details class="race-tips">
+        <summary>Race rules and privacy</summary>
+        <p>After five warm-up solves, beat the average time of your previous five solves without deleting a digit to extend your combo. Races stay out of your solo history and adaptive model.</p>
+        <p>Anyone with the invite or room code can join before the start. Players see your display name, team, score and streaks.</p>
+      </details>
+      <p class="fine" id="race-audio-note">Hosts can share songs in the lobby. Music selected below plays only on your device.</p>
       <div id="race-music"></div>
     </div>
     <section id="sounds-pane" aria-label="Answer sound" hidden>
@@ -736,9 +826,24 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
     <div class="race-status"><span id="network-status" role="status"></span><button class="link" id="retry-room" hidden>Retry</button></div>
     <h2 id="room-heading" aria-live="polite"></h2>
     <div id="format-label"></div>
+    <section id="question-brief" hidden>
+      <div class="q-summary-head"><strong id="question-heading">Questions</strong><button id="edit-questions" type="button" class="link" hidden>Edit settings</button></div>
+      <div aria-live="polite">
+        <div id="question-summary"></div>
+        <div id="question-bounds"></div>
+      </div>
+    </section>
+    <section id="question-editor" aria-label="Room settings" hidden>
+      <div id="question-mount"></div>
+      <p class="error" role="alert" id="question-error" hidden></p>
+      <div class="q-actions">
+        <button id="apply-questions" class="primary" type="button">Apply settings</button>
+        <button id="cancel-questions" type="button" class="link">Cancel</button>
+      </div>
+    </section>
         <div id="choose-teams" hidden>
       <div class="sound-head">
-        <strong id="team-prompt">Choose a side</strong><small>10 pulls ahead wins</small>
+        <strong id="team-prompt">Choose a side</strong><small id="winning-lead">Lead by 10 pulls to win</small>
       </div>
       <div class="team-options">
         <div class="blue-side">
@@ -1322,7 +1427,8 @@ const RaceNet=(()=>{
 const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const random = size => Array.from(crypto.getRandomValues(new Uint8Array(size)), x => letters[x & 31]).join('');
 const makeRoomCode = () => random(8);
-const namespace = code => 'arithmetic-race-v2-' + code.toUpperCase().replace(/[\s-]/g, '');
+// Older clients generate a fixed sequence, so they must not join these rooms.
+const namespace = code => 'arithmetic-race-v3-' + code.toUpperCase().replace(/[\s-]/g, '');
 const retryDelay = failures => Math.min(30000, 1500 * 2 ** Math.min(failures, 5));
 const localAvailable = () => !/(?:[?&])online=1(?:&|$)/.test(globalThis.location?.search || '') && typeof BroadcastChannel === 'function' && !!globalThis.crypto?.subtle;
 
@@ -1367,7 +1473,7 @@ async function localIdentity() {
 async function inbox(privateKey, publicKey) {
   const peer = await crypto.subtle.importKey('raw', publicKey, keyOptions, false, []);
   const key = await crypto.subtle.deriveBits({name: 'ECDH', public: peer}, privateKey, 256);
-  return 'arithmetic-race-pair-v2-' + Array.from(new Uint8Array(key)).join('.');
+  return 'arithmetic-race-pair-v3-' + Array.from(new Uint8Array(key)).join('.');
 }
 function localSocket(name) {
   const channel = new BroadcastChannel(name);
@@ -1650,8 +1756,39 @@ function connectGuest(code, {onOpen, onData, onClose, onStatus}) {
 
 // Session state is ephemeral. Optional audio travels separately from snapshots.
 // No individual answers or practice history cross the connection.
-const durations = [30,60,120,300];
-const capacity=8, pullLimit=10;
+const durations = [30,60,120,300,600];
+const operations=['addition','subtraction','multiplication','division'];
+function defaults() {
+  return {enabled:[...operations],ranges:[[2,100],[2,100],[2,12],[2,100]],mix:'operations'};
+}
+function validQuestions(q) {
+  if (!q || !Array.isArray(q.enabled) || !q.enabled.length || q.enabled.length>4 ||
+      !Array.isArray(q.ranges) || q.ranges.length!==4 ||
+      (q.mix!=='operations' && q.mix!=='problems')) return false;
+  // Canonical operation order makes a shared seed unambiguous.
+  let last=-1;
+  for (const name of q.enabled) {
+    const i=operations.indexOf(name);
+    if (i<=last) return false;
+    last=i;
+  }
+  for (const pair of q.ranges) {
+    if (!Array.isArray(pair) || pair.length!==2 ||
+        !Number.isInteger(pair[0]) || !Number.isInteger(pair[1]) ||
+        pair[0]<1 || pair[0]>pair[1] || pair[1]>9999) return false;
+  }
+  return true;
+}
+function copyQuestions(q) {
+  return {enabled:[...q.enabled],ranges:Array.from(q.ranges,([a,b])=>[a,b]),mix:q.mix};
+}
+function sameQuestions(a,b) {
+  return a.mix===b.mix && a.enabled.length===b.enabled.length &&
+    a.enabled.every((name,i)=>name===b.enabled[i]) &&
+    a.ranges.every(([lo,hi],i)=>lo===b.ranges[i][0] && hi===b.ranges[i][1]);
+}
+const capacity=8;
+const validLimit=n=>Number.isInteger(n) && n>=1 && n<=1000;
 const validTeam=team=>team==='blue'||team==='pink';
 const reset = () => ({score:0,combo:0,best:0,done:false,finalTeam:null});
 const player = (name,host,team) => ({id:random(12),name,host,team,online:true,...reset()});
@@ -1677,11 +1814,12 @@ function validState(s) {
       !['ffa','teams'].includes(s.mode) ||
       !['playing','lobby','results'].includes(s.phase) ||
       !whole(s.seed,4294967295) || !Number.isFinite(s.startsAt) ||
-      !durations.includes(s.duration) ||
+      !durations.includes(s.duration) || !validQuestions(s.questions) || !validLimit(s.pullLimit) ||
       !(s.phase==='lobby' ? s.round==='' : validId(s.round))) return false;
   if (s.phase==='results' && s.mode==='teams') {
-    if (!whole(s.finalTotals?.blue,capacity*10000) || !whole(s.finalTotals?.pink,capacity*10000)) return false;
-  } else if (s.finalTotals!==null) return false;
+    if (!whole(s.finalTotals?.blue,capacity*10000) || !whole(s.finalTotals?.pink,capacity*10000) ||
+        !validLimit(s.finalPullLimit)) return false;
+  } else if (s.finalTotals!==null || s.finalPullLimit!==null) return false;
   const ids=new Set();
   for (const p of s.players) {
     if (!statsOK(p) || !validId(p.id) || ids.has(p.id) || !p.name || p.name!==cleanName(p.name) ||
@@ -1691,9 +1829,12 @@ function validState(s) {
   }
   return ids.has(s.me) && s.me!==s.players[0].id;
 }
-function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onStatus=()=>{},onError=()=>{},onSong=()=>{}}) {
+function open({host=false,code,name,mode='ffa',duration=120,questions=defaults(),pullLimit=10,onState=()=>{},onStatus=()=>{},onError=()=>{},onSong=()=>{}}) {
   code=String(code).toUpperCase().replace(/[\s-]/g,'');
   if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) throw Error('Enter the 8-character room code.');
+  if (host && !validQuestions(questions)) throw Error('Choose valid operations and whole-number ranges from 1 to 9,999.');
+  if (host && !durations.includes(duration)) throw Error('Choose a race duration.');
+  if (host && !validLimit(pullLimit)) throw Error('Choose a whole-number lead from 1 to 1,000.');
   name=cleanName(name) || (host?'Host':'Player');
   const origin=Date.now()-performance.now();
   const local=()=>origin+performance.now();
@@ -1702,7 +1843,7 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
   function status(kind,text) { if (!stopped) onStatus(kind,text); }
   function emit() {
     // UI callbacks are asynchronous, including on a move by the host.
-    const snapshot={...state,players:state.players.map(p=>({...p})),
+    const snapshot={...state,questions:copyQuestions(state.questions),players:state.players.map(p=>({...p})),
       finalTotals:state.finalTotals&&{...state.finalTotals}};
     queueMicrotask(()=>{if (!stopped) onState(snapshot);});
   }
@@ -1894,6 +2035,7 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
     state.phase='results';
     // Keep the just-finished race independent of the next race's lineups.
     state.finalTotals=state.mode==='teams'?totals(state.players):null;
+    state.finalPullLimit=state.mode==='teams'?state.pullLimit:null;
     for (const p of state.players) {
       p.done=true;
       p.finalTeam=p.team;
@@ -1904,7 +2046,7 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
     if (state.phase==='playing') {
       if (state.mode==='teams') {
         const {blue,pink}=totals(state.players);
-        if (Math.abs(blue-pink)>=pullLimit) return finish();
+        if (Math.abs(blue-pink)>=state.pullLimit) return finish();
       }
       if (state.players.every(p=>p.done)) return finish();
     }
@@ -1922,8 +2064,18 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
     if (host) return assign(state.me,team);
     return wire.send({type:'team',team,round:state.round});
   }
+  function configure(questions,duration=state?.duration,pullLimit=state?.pullLimit) {
+    if (!host || stopped || state.phase==='playing' || !durations.includes(duration) ||
+        !validQuestions(questions) || !validLimit(pullLimit)) return false;
+    state.questions=copyQuestions(questions);
+    state.duration=duration;
+    state.pullLimit=pullLimit;
+    broadcast();
+    return true;
+  }
   function start(duration=state?.duration) {
-    if (!host || stopped || state.phase==='playing' || !durations.includes(duration)) return false;
+    if (!host || stopped || state.phase==='playing' || !durations.includes(duration) ||
+        !validLimit(state.pullLimit) || !validQuestions(state.questions)) return false;
     const ready=state.players.filter(p=>p.online);
     if (ready.length<2) return false;
     if (state.mode==='teams' && ready.every(p=>p.team===ready[0].team)) return false;
@@ -1931,7 +2083,7 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
     for (const p of ready) Object.assign(p,reset());
     const startsAt=Math.ceil(now())+4000;
     Object.assign(state,{phase:'playing',seed:crypto.getRandomValues(new Uint32Array(1))[0],
-      round:random(12),startsAt,duration,players:ready,finalTotals:null});
+      round:random(12),startsAt,duration,players:ready,finalTotals:null,finalPullLimit:null});
     // Grace covers only the last in-flight score reports. Clients keep the
     // same deadline and never display extra play time.
     timer=setTimeout(finish,startsAt+duration*1000+750-now());
@@ -2030,7 +2182,11 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
         m.reason==='closed'?'The host closed this room.':'Could not join this room.';
       leave(); onError(message);
     } else if (m.type==='state' && validState(m.state) && synced) {
-      state=m.state;
+      const next=m.state;
+      if (state?.phase==='playing' && next.phase==='playing' && state.round===next.round &&
+          (state.seed!==next.seed || state.duration!==next.duration || state.startsAt!==next.startsAt ||
+           state.pullLimit!==next.pullLimit || !sameQuestions(state.questions,next.questions))) return;
+      state={...next,questions:copyQuestions(next.questions)};
       if (pending) {
         if (pending.round===state.round && state.phase==='playing') wire.send(pending);
         pending=null;
@@ -2059,16 +2215,16 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
   }
   if (host) {
     const owner=player(name,true,'blue');
-    state={phase:'lobby',round:'',seed:0,startsAt:0,duration:durations.includes(duration)?duration:120,
+    state={phase:'lobby',round:'',seed:0,startsAt:0,duration,questions:copyQuestions(questions),pullLimit,finalPullLimit:null,
       mode:mode==='teams'?'teams':'ffa',players:[owner],me:owner.id,finalTotals:null};
     wire=startHost(code,{onData:receive,onClose:disconnect,onStatus:status});
     emit();
   } else {
     wire=connectGuest(code,{onOpen:join,onData:receiveHost,onClose:()=>{clearTimeout(timer);halt(incoming);},onStatus:status});
   }
-  return {start,report,now,leave,chooseTeam,assign,setSong,songStatus,retry(){if (!stopped) wire.retry();}};
+  return {start,report,now,leave,chooseTeam,assign,configure,setSong,songStatus,retry(){if (!stopped) wire.retry();}};
 }
-return {code:makeRoomCode,open};
+return {code:makeRoomCode,open,defaults};
 })();
 
 // Edited samples by Kenney, CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
@@ -2163,7 +2319,7 @@ const stats = list => {
 };
 const fmt = n => n == null ? '—' : (n/1000).toFixed(3)+' s';
 const problemText = r => [r.left_operand,signs[r.operation],r.right_operand].join(' ');
-function parseSettings(s) {
+function parseQuestions(s) {
   const enabled = Object.keys(signs).filter(op => s[op] === 'on');
   if (!enabled.length) throw Error('Choose at least one operation.');
   if (!durations.includes(+s.duration)) throw Error('Choose a round duration.');
@@ -2175,8 +2331,10 @@ function parseSettings(s) {
     if (pair[0] > pair[1]) throw Error('Put the smaller value first in each range.');
     ranges.push(pair);
   }
-  return {enabled,duration:+s.duration,ranges,
-    mode:s.mode==='uniform'?'uniform':'adaptive',mix:s.mix==='operations'?'operations':'problems',
+  return {enabled,duration:+s.duration,ranges,mix:s.mix==='operations'?'operations':'problems'};
+}
+function parseSettings(s) {
+  return {...parseQuestions(s),mode:s.mode==='uniform'?'uniform':'adaptive',
     learn:Model.parameters(s),model_version:3};
 }
 // All data stays on this device. Hold pending writes until the database commits.
@@ -4575,7 +4733,7 @@ const SoundUI=(()=>{
 
 const RacePlay=(()=>{
   // Local, deterministic draws. No skill profile, player order, or network timing.
-  function generator(seed){
+  function generator(seed,questions=RaceNet.defaults()){
     let state=seed>>>0;
     const random=()=>{
       let x=state=(state+0x6d2b79f5)>>>0;
@@ -4583,18 +4741,14 @@ const RacePlay=(()=>{
       x^=x+Math.imul(x^(x>>>7),x|61);
       return ((x^(x>>>14))>>>0)/4294967296;
     };
-    return Model.generator(config(120),random);
-  }
-  function config(duration){
-    return {enabled:['addition','subtraction','multiplication','division'],
-      ranges:[[2,100],[2,100],[2,12],[2,100]],duration,mode:'race',mix:'operations'};
+    return Model.generator(questions,random);
   }
   function begin(state,now,report){
     if(view==='round')return;
-    cfg=config(state.duration);
+    cfg={...(state.questions||RaceNet.defaults()),duration:state.duration,mode:'race',pullLimit:state.pullLimit??10};
     roundVersion++;
     const remaining=state.startsAt+state.duration*1000-now();
-    run={id:freshId(),race:true,round:state.round,draw:generator(state.seed),rows:[],
+    run={id:freshId(),race:true,round:state.round,draw:generator(state.seed,cfg),rows:[],
       score:0,report,combo:Combo.raceStart(),deadline:performance.now()+remaining};
     openRound();
     clock();
@@ -4805,6 +4959,124 @@ const RoomSongs=(()=>{
   return {open,close,begin,receive,sync,finish,unlock,busy:()=>working};
 })();
 
+  // Only the arithmetic recipe is shared. The solo model and its preferences
+// stay local, even when the host copies the current solo controls.
+const QuestionSettings=(()=>{
+  const key='arithmetic-drill:room-settings:1';
+  const ops=Object.keys(signs),keys=['a','b','c','d'];
+  const field=name=>$('race-'+name),editor=$('question-editor'),limit=field('pull-limit');
+  const defaults=()=>({questions:RaceNet.defaults(),duration:120,pullLimit:10});
+  const activeFamily=i=>field(ops[i]).checked||field(ops[i+1]).checked;
+  const teams=()=>state?state.mode==='teams':field('mode').value==='teams';
+  function refresh(){
+    for(const [i,k] of keys.entries())for(const n of [1,2])
+      field(k+n).disabled=!activeFamily(i<2?0:2);
+    $('pull-unit').textContent=Number(limit.value)===1?'pull':'pulls';
+    $('race-pulls-row').hidden=!teams();
+    const notes=[];
+    if(field('subtraction').checked)notes.push('Subtraction reverses sums.');
+    if(field('division').checked)notes.push('Division reverses products and always gives a whole number.');
+    if(field('mix').value==='problems')notes.push('Larger ranges give an operation more chances to appear.');
+    $('question-help').textContent=notes.join(' ');
+    $('question-help').hidden=!notes.length;
+  }
+  function fill({questions:q,duration,pullLimit}){
+    for(const op of ops)field(op).checked=q.enabled.includes(op);
+    for(const [i,k] of keys.entries()){
+      field(k+1).value=String(q.ranges[i][0]);
+      field(k+2).value=String(q.ranges[i][1]);
+    }
+    field('duration').value=String(duration);
+    field('mix').value=q.mix;
+    limit.value=String(pullLimit);
+    refresh();
+  }
+  function read(){
+    const s={duration:field('duration').value,mix:field('mix').value};
+    for(const op of ops)if(field(op).checked)s[op]='on';
+    const base=RaceNet.defaults();
+    for(const [i,k] of keys.entries()){
+      const pair=[field(k+1).value.trim(),field(k+2).value.trim()];
+      const valid=pair.every(v=>/^\d{1,4}$/.test(v)&&+v>=1)&&+pair[0]<=+pair[1];
+      if(!valid&&activeFamily(i<2?0:2)){
+        throw Error('Check the '+['first addend','second addend','first factor','second factor'][i]+' range. Use whole numbers from 1 to 9,999, smaller first.');
+      }
+      [s[k+1],s[k+2]]=valid?pair:base.ranges[i];
+    }
+    const {enabled,ranges,mix,duration}=parseQuestions(s);
+    const n=limit.value.trim();
+    const ok=/^\d{1,4}$/.test(n)&&+n>=1&&+n<=1000;
+    if(teams()&&!ok)throw Error('The winning lead must be a whole number from 1 to 1,000 pulls.');
+    return {questions:{enabled,ranges,mix},duration,pullLimit:ok?+n:10};
+  }
+  function remember(prefs){
+    try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}
+  }
+  const editing=()=>!editor.hidden;
+  function fail(message){
+    const box=editing()?$('question-error'):$('race-error');
+    box.textContent=message;box.hidden=!message;
+  }
+  function mount(open){
+    editor.hidden=!open;
+    $(open?'question-mount':'setup-questions').append($('question-fields'));
+    $(open?'editor-time':'setup-time').append($('race-time'));
+    $('question-error').hidden=true;
+    $('race-error').hidden=true;
+    if(open)fill(state);
+  }
+  function close(){
+    if(editing()){fill(state);mount(false);}
+    $('question-brief').hidden=true;
+  }
+  function display(s){
+    const playing=s.phase==='playing',q=s.questions;
+    if(playing&&editing())mount(false);
+    $('question-brief').hidden=editing();
+    $('edit-questions').hidden=!host||playing||editing();
+    if(editing())return;
+    $('question-heading').textContent=s.phase==='results'?'Next race':'Questions';
+    const enabled=q.enabled;
+    $('question-summary').textContent=enabled.map(k=>k[0].toUpperCase()+k.slice(1)).join(' · ');
+    const [a,b,c,d]=q.ranges.map(([lo,hi])=>lo===hi?String(lo):lo+'–'+hi);
+    const lines=[];
+    if(enabled.includes('addition')||enabled.includes('subtraction'))lines.push('Addends '+a+' and '+b);
+    if(enabled.includes('multiplication')||enabled.includes('division'))lines.push('Factors '+c+' and '+d);
+    $('question-bounds').textContent=lines.join(' · ')+(enabled.length>1?'\n'+(q.mix==='operations'?'Equal per operation':'Equal per problem'):'');
+  }
+  $('edit-questions').onclick=()=>{
+    if(!host||!net||!state||state.phase==='playing')return;
+    mount(true);draw();field('duration').focus({preventScroll:true});
+  };
+  $('cancel-questions').onclick=()=>{
+    if(!editing())return;
+    fill(state);mount(false);draw();$('edit-questions').focus({preventScroll:true});
+  };
+  $('apply-questions').onclick=()=>{
+    if(!editing()||!host||!net||state?.phase==='playing')return;
+    try{
+      const next=read();
+      if(!net.configure(next.questions,next.duration,next.pullLimit))return fail('Could not update the room. Check the settings and try again.');
+      remember(next);fill(next);mount(false);
+    }catch(err){fail(err.message);}
+  };
+  $('copy-solo-settings').onclick=()=>{
+    try{
+      const {enabled,ranges,mix,duration}=parseQuestions(Object.fromEntries(new FormData(form)));
+      fill({questions:{enabled,ranges,mix},duration,pullLimit:limit.value});fail('');
+    }catch(err){fail('Check your solo settings. '+err.message);}
+  };
+  $('reset-questions').onclick=()=>{fill(defaults());fail('');};
+  for(const k of [...ops,'mix'])field(k).onchange=refresh;
+  limit.oninput=refresh;
+  try{
+    const saved=JSON.parse(localStorage.getItem(key));
+    if(saved){fill(saved);fill(read());}
+  }catch{fill(defaults());}
+  refresh();
+  return {read,remember,editing,display,close,refresh};
+})();
+
   const cleanCode=s=>s.toUpperCase().replace(/[\s-]/g,'');
   const validCode=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
   function route(name){
@@ -4871,7 +5143,7 @@ const RoomSongs=(()=>{
     if(!net)return;
     clearTimeout(countTimer);countTimer=null;
     $('countdown').hidden=true;
-    RoomSongs.close();net.leave();net=null;state=null;played='';
+    QuestionSettings.close();RoomSongs.close();net.leave();net=null;state=null;played='';
     if(run?.race){run=null;active=null;}
     show('setup');selectTab('multi');route('multi');
   }
@@ -4884,8 +5156,9 @@ const RoomSongs=(()=>{
   }
     const teamName=team=>team==='blue'?'Blue':'Pink';
   function modeText(){
+    QuestionSettings.refresh();
     $('mode-description').textContent=$('race-mode').value==='teams'
-      ?'Every correct answer grows your team’s bar. Get 10 pulls ahead to win instantly, or lead when time runs out.'
+      ?'Each correct answer earns one pull. Reach the winning lead or be ahead at the buzzer.'
       :'Each correct answer earns one point. Highest score wins.';
   }
   $('race-mode').onchange=modeText;
@@ -4897,6 +5170,7 @@ const RoomSongs=(()=>{
     $('choose-teams').hidden=playing||s.mode!=='teams';
     $('lineup-wrap').hidden=s.mode==='teams'&&s.phase==='lobby';
     if($('choose-teams').hidden)return;
+    $('winning-lead').textContent='Lead by '+s.pullLimit+(s.pullLimit===1?' pull':' pulls')+' to win';
     $('team-prompt').textContent=ended?'Teams for rematch':'Choose a side';
     $('assign-info').hidden=!host||s.players.length<2;
     for(const side of sides){
@@ -4941,10 +5215,14 @@ const RoomSongs=(()=>{
       $(side+'-total').textContent=String(count[side]);
       $(side+'-name').textContent=teamName(side)+(me.team===side?' · You':'');
     }
-    $('tug-lead').textContent=diff===0?'Even · 10 to win':teamName(diff>0?'pink':'blue')+' +'+Math.abs(diff)+' / 10';
+    const target=s.pullLimit;
+    $('tug-lead').textContent=diff===0?'Even · '+target+' to win':teamName(diff>0?'pink':'blue')+' +'+Math.abs(diff)+' / '+target;
     const meter=$('pull-meter');
-    const lead=Math.max(-10,Math.min(10,-diff));
-    meter.style.setProperty('--split',(50+lead*5)+'%');
+    const lead=Math.max(-target,Math.min(target,-diff));
+    meter.style.setProperty('--split',(50+lead*50/target)+'%');
+    meter.style.setProperty('--tick',(50/Math.min(target,20))+'%');
+    meter.setAttribute('aria-valuemin',String(-target));
+    meter.setAttribute('aria-valuemax',String(target));
     meter.setAttribute('aria-valuenow',String(lead));
     meter.setAttribute('aria-valuetext',$('tug-lead').textContent);
   }
@@ -4987,8 +5265,9 @@ const RoomSongs=(()=>{
     $('room-title').textContent=ended?'Race results':'Race room';
     $('race-start').hidden=!host||playing;
     const teams=s.mode==='teams',emptySide=teams&&sides.some(side=>!players.some(p=>p.team===side));
-    $('format-label').textContent=(teams?'Team tug-of-war':'Free-for-all')+' · '+s.duration+' seconds · Four operations';
-    $('race-start').disabled=players.length<2||emptySide||RoomSongs.busy();
+    $('format-label').textContent=(teams?'Team tug-of-war':'Free-for-all')+' · '+s.duration+' seconds';
+    QuestionSettings.display(s);
+    $('race-start').disabled=players.length<2||emptySide||RoomSongs.busy()||QuestionSettings.editing();
     $('race-start').textContent=ended?'Rematch':'Start race';
     $('host-note').hidden=!host;
     $('race-csv').hidden=!(run?.race&&run.round===s.round&&run.rows.length&&view==='lobby');
@@ -4997,7 +5276,7 @@ const RoomSongs=(()=>{
       const ranked=sorted(s).filter(p=>p.finalTeam),top=ranked.filter(p=>p.score===ranked[0].score);
       title=teams?announce(s):top.length>1?'Tie at '+top[0].score:top[0].id===s.me?'You won!':top[0].name+' won!';
       hint=mine.finalTeam?'You scored '+mine.score+'. Longest streak '+mine.best+'×.':'You joined in time for the next race.';
-      if(teams&&Math.abs(s.finalTotals.blue-s.finalTotals.pink)>=10)hint='Ten-pull lead! '+hint;
+      if(teams&&Math.abs(s.finalTotals.blue-s.finalTotals.pink)>=s.finalPullLimit)hint=s.finalPullLimit+'-pull lead! '+hint;
       if(!host)hint+=' Waiting for the host to start a rematch.';
     }else if(playing){
       title=mine.done||played===s.round&&view==='lobby'?'Your race is over':'Race in progress';
@@ -5050,6 +5329,10 @@ const RoomSongs=(()=>{
     if(net||view!=='setup')return;
     const name=$('player-name').value.trim();
     if(!name)return error('Choose a display name.');
+    let settings={};
+    if(host){
+      try{settings=QuestionSettings.read();}catch(err){return error(err.message);}
+    }
     code=host?RaceNet.code():cleanCode($('join-code').value);
     if(!validCode(code))return error('Enter the eight characters from your invite.');
     SoundUI.unlock();
@@ -5065,13 +5348,14 @@ const RoomSongs=(()=>{
     $('room-heading').textContent=host?'Creating room…':'Joining room…';
     $('race-help').textContent='';
     status('connecting','Connecting…');
-    try{net=RaceNet.open({host,code,name,mode:$('race-mode').value,duration:+$('race-duration').value,onState:received,onStatus:status,onError:failed,onSong:RoomSongs.receive});}
+    try{net=RaceNet.open({host,code,name,mode:$('race-mode').value,...settings,onState:received,onStatus:status,onError:failed,onSong:RoomSongs.receive});}
     catch(err){return error(err.message);}
+    if(host)QuestionSettings.remember(settings);
     RoomSongs.open();
     show('lobby');route('room='+code);
   });
   $('copy-room').onclick=async()=>{
-    const url=new URL(location.href);url.hash='room='+code;
+    const url=new URL(location.href);url.searchParams.set('rules','3');url.hash='room='+code;
     try{
       await navigator.clipboard.writeText(url.href);
       $('copy-room').textContent='Copied!';
@@ -5082,9 +5366,9 @@ const RoomSongs=(()=>{
     }
   };
   $('race-start').onclick=()=>{
-    if(host&&net&&!RoomSongs.busy()){
+    if(host&&net&&!RoomSongs.busy()&&!QuestionSettings.editing()){
       SoundUI.unlock();RoomSongs.unlock();
-      if(net.start(+$('race-duration').value))$('race-start').disabled=true;
+      if(net.start())$('race-start').disabled=true;
     }
   };
   $('leave-room').onclick=close;

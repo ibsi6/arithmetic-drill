@@ -6,16 +6,20 @@ Typing a correct answer advances the question automatically. Each solve earns on
 
 ## Race friends
 
-1. Choose **Multiplayer**, enter a name, choose a game mode and length, and create a private room.
+1. Choose **Multiplayer**, enter a name, choose a game mode, length and operations, then create a private room.
 2. Copy the invite link or share the eight-character code privately. Keep the host tab open and wait for everyone to join.
 3. For shared music, choose **Add songs for everyone** in the lobby and pick the race song. Wait for the listeners to be ready.
 4. Click **Start race**. Two to eight players see the same ordered problems and finish on the same clock. Choose **Rematch** for a fresh set.
 
 **Free-for-all** awards one point per correct answer. The highest score when time runs out wins.
 
-**Team tug-of-war** assigns players to Blue or Pink. Choose a side or let the host move players with the arrows. Each correct answer expands your team’s glowing bar by one notch. Get 10 pulls ahead to win immediately, or be ahead at the buzzer. Equal scores at the buzzer are a draw. Each side needs at least one player. Teams may be uneven. Everyone uses the same seed regardless of team.
+**Team tug-of-war** assigns players to Blue or Pink. Choose a side or let the host move players with the arrows. Each correct answer is one pull. Set **Winning lead** from 1 to 1,000 pulls (default 10). Reach that lead to win immediately, or be ahead at the buzzer. Equal scores at the buzzer are a draw. Each side needs at least one player. Teams may be uneven. Everyone uses the same seed regardless of team.
 
-All four operations have equal odds. Each player advances at their own speed. The first five solves establish a personal rolling average. To extend your streak, solve the next problem strictly faster than the previous five solves on average, without deleting or replacing a digit. A miss resets your streak. Every solve enters the next average. Race history stays in memory and never trains your solo model. You can export your last race before you leave or start a rematch.
+The host can choose any combination of the four operations. Set both addend ranges and both factor ranges, from 1 to 9,999. Subtraction reverses a sum, and division reverses a product. **Equal per operation** balances the selected operations. **Equal per problem** weights operations by their number of possible operand pairs. The timer offers 30 seconds and 1, 2, 5 or 10 minutes.
+
+**Use solo settings** copies the current operations, operand ranges, base sampling and duration. Races always use a shared random seed and never adapt to individual players. Your browser remembers the last room settings separately from solo. Choose **Edit settings** in the lobby or after a race to change the next round without creating a new room. Everyone sees the updated settings, which lock at the countdown.
+
+Each player advances at their own speed. The first five solves establish a personal rolling average. To extend your streak, solve the next problem strictly faster than the previous five solves on average, without deleting or replacing a digit. A miss resets your streak. Every solve enters the next average. Race history stays in memory and never trains your solo model. You can export your last race before you leave or start a rematch.
 
 Rooms use WebRTC through PeerJS. The host coordinates the timer and standings. Players receive room information, game statistics and any race song the host explicitly shares. No player needs a microphone, account or camera. Peer connections can expose network addresses to other players. Use a trusted group and keep the invite private. These are casual races with client-reported scores. Some networks block direct connections. Two tabs in one browser can also connect locally. Append `?online=1#multi` to test the internet route without the local shortcut.
 
