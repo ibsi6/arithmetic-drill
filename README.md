@@ -24,9 +24,9 @@ Solo has independent settings, a median-based combo and optional adaptive sampli
 
 ## Music and backgrounds
 
-Compare **Neon trails**, **Particle orb** and **Spectrum** on the **Visuals** tab. Select an effect for solo and multiplayer or keep **Edge glow**. All three previews use the same 128 BPM demo until you choose a song, beatmap or live audio source. Music files stay on your device.
+Compare **Neon trails**, **Particle orb** and **Spectrum** on the **Visuals** tab. **Neon trails** is the default for solo and multiplayer. You can also choose **Edge glow** or either of the other two effects. All three previews use the same 128 BPM demo until you choose a song, beatmap or live audio source. Music files stay on your device.
 
-Four original anime backgrounds appear in shuffled order. Change the interval, skip a scene, keep the current image or select **Black**. These previews do not record scores or train the adaptive model.
+**Shuffle each round** picks one of four anime backgrounds and holds it for the whole round. Use **Next scene** before starting, select **Keep current** to pin a favorite across rounds, or select **Black**. These previews do not record scores or train the adaptive model.
 
 ## Answer sound
 

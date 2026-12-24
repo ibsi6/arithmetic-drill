@@ -416,7 +416,8 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
 #scene-layer,#preview-edges,#scene-canvas,#round-canvas,.backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #scene-layer{overflow:hidden;z-index:-2;isolation:isolate}
 .backdrop{z-index:-2;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.15s ease}
-.backdrop.on{opacity:1}
+.backdrop.on{opacity:.8}
+#scene-layer .backdrop{transition:none}
 #scene-layer:after,#scene-preview:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
  background:linear-gradient(0deg,#0008,transparent 22% 83%,#0009),radial-gradient(ellipse 48% 80% at center,#00000acc 5%,#02020b80 48%,#02010c0a 83%)}
 #pulse-stage{background:transparent}
@@ -431,7 +432,6 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
 .v-mock strong{display:inline-block;background:#09090cf2;margin-left:.3em;width:3.58em;padding:.22em 0;text-align:center;border-radius:.21em;border:1px solid #dbdaff;box-shadow:0 0 12px #a083ff99}
 .scene-row{margin:15px 0 16px;padding-bottom:15px;border-bottom:1px solid #dad9e2;gap:9px}
 #setup .scene-row label{display:inline-flex;align-items:center;gap:7px;color:#525064;font-size:.84rem}
-#scene-rate{margin-left:auto}
 #setup .scene-row select,#setup .scene-row button,#visual-song{font-size:.87rem;padding:7px 10px;border-radius:7px;border:1px solid #cac9d1;color:#25242d}
 #visual-music{display:none;border-top:1px solid #dad9e2;margin-top:16px}
 #visual-music.expanded{display:block}
@@ -444,7 +444,6 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
  #setup .mode-nav button{font-size:.8rem;padding:7px 1px}
  #setup .mode-nav svg{display:none}
  #setup.visual-open{padding:17px 12px}
- #scene-rate{margin-left:0}
  #v-choices{gap:7px}
  #v-choices canvas{height:clamp(76px,26vw,140px)}
  #v-choices span{font-size:clamp(.69rem,2.8vw,.82rem)}
@@ -523,20 +522,19 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
         <section id="visuals-pane" aria-label="Visuals" hidden>
       <div class="visual-head"><h2>Music visualizer</h2><span id="demo-source">Preview · 128 BPM</span></div>
       <div id="v-choices">
-        <button id="choose-trails" type="button" aria-pressed="false"><canvas id="compare-trails" aria-hidden="true"></canvas><span>Neon trails</span></button>
+        <button id="choose-trails" type="button" aria-pressed="true"><canvas id="compare-trails" aria-hidden="true"></canvas><span>Neon trails</span></button>
         <button id="choose-orb" type="button" aria-pressed="false"><canvas id="compare-orb" aria-hidden="true"></canvas><span>Particle orb</span></button>
         <button id="choose-spectrum" type="button" aria-pressed="false"><canvas id="compare-spectrum" aria-hidden="true"></canvas><span>Spectrum</span></button>
       </div>
-      <div class="visual-head scene-title"><h2>Round preview</h2><button type="button" id="choose-edge" aria-pressed="true">Edge glow</button></div>
+      <div class="visual-head scene-title"><h2>Round preview</h2><button type="button" id="choose-edge" aria-pressed="false">Edge glow</button></div>
       <div id="scene-preview" aria-label="Sample round with no score tracking">
         <canvas id="scene-canvas" aria-hidden="true"></canvas>
         <div id="preview-edges" aria-hidden="true"></div>
         <div class="v-mock"><b>7×</b><small>COMBO</small><span>47 + 38 = <strong>8</strong></span></div>
       </div>
       <div class="scene-row">
-        <label>Background<select id="scene-mode"><option value="cycle">Shuffle</option><option value="hold">Keep current</option><option value="off">Black</option></select></label>
+        <label>Background<select id="scene-mode"><option value="cycle">Shuffle each round</option><option value="hold">Keep current</option><option value="off">Black</option></select></label>
         <button id="next-scene" type="button">Next scene</button>
-        <label id="scene-rate">Change every<select id="scene-interval"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="45">45 s</option><option value="90">90 s</option></select></label>
       </div>
       <div class="visual-head"><div class="v-music"><button id="visual-song" type="button">Play a song</button><button type="button" class="link" id="show-music">Music settings</button></div><button id="visual-done" class="primary" type="button">Done</button></div>
       <div id="visual-music"></div>
@@ -3540,8 +3538,8 @@ function paintTrails(ctx,w,h,t,s,amount,reduced,play) {
   const twist=.5*cos(time*.43)+.26*sin(time*.89);
   const focus=.28+.54*sin(time*.57);
   const swell=.051+.043*motion*energy+.016*kick;
-  const scale=max(.6,short/460), bright=power*(play ? .78 : 1);
-  const opacity=bright*(.61+.23*motion*energy+.31*kick);
+  const scale=max(.6,short/460), bright=power*(play ? 1.06 : 1);
+  const opacity=bright*((play ? .74 : .61)+.23*motion*energy+.31*kick);
   ctx.save();
   ctx.globalCompositeOperation='lighter';
   ctx.lineCap='round';
@@ -3552,7 +3550,7 @@ function paintTrails(ctx,w,h,t,s,amount,reduced,play) {
   function spectrum(light,shift) {
     const g=ctx.createLinearGradient(0,0,w,0);
     for (const [x,n] of [[0,-25],[.17,0],[.36,41],[.55,79],[.78,118],[1,157]]) {
-      const fade=play && x>.2 && x<.75 ? .16 : 1;
+      const fade=play && x>.2 && x<.75 ? .19 : 1;
       g.addColorStop(x,tint(hue+shift+n,light,fade));
     }
     return g;
@@ -3585,12 +3583,12 @@ function paintTrails(ctx,w,h,t,s,amount,reduced,play) {
   }
   function ink(width,alpha,c) {
     ctx.strokeStyle=colors[c];
-    ctx.lineWidth=max(.5,width*scale);
+    ctx.lineWidth=max(.5,width*scale*(play ? 1.32 : 1));
     ctx.globalAlpha=unit(alpha*opacity);
     ctx.stroke();
   }
   path(0);
-  ink(20,.039,0); ink(8,.081,1); ink(3,.22,1); ink(1.08,.77,2);
+  ink(20,play ? .058 : .039,0); ink(8,play ? .125 : .081,1); ink(3,.22,1); ink(1.08,.77,2);
   for(let i=-count;i<=count;i++) {
     if(!i)continue;
     const k=i/count;
@@ -3893,12 +3891,11 @@ const Visuals=(()=>{
   const choices=[...Object.keys(painters),'edge'], motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(key))||{};}catch{}
-  const options={style:choices.includes(saved.style)?saved.style:'edge',
+  const options={style:choices.includes(saved.style)?saved.style:'trails',
     mode:['cycle','hold','off'].includes(saved.mode)?saved.mode:(motion?.matches?'hold':'cycle'),
-    interval:[10,20,45,90].includes(saved.interval)?saved.interval:20,
     scene:[1,2,3,4].includes(saved.scene)?saved.scene:0};
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(options));}catch{}};
-  let active=false,wasOpen=false,timer=null,bag=[],loading=0,visible=false;
+  let active=false,wasOpen=false,wasPlaying=false,bag=[],loading=0;
   const stage=$('scene-layer'),sample=$('scene-preview'),art=$('pulse-art'),music=$('music');
   // Shuffling uses its own bag, entirely independent of the multiplayer seed.
   function nextIndex(){
@@ -3940,19 +3937,14 @@ const Visuals=(()=>{
     };
     image.src=file;
   }
-  function schedule(){
-    clearTimeout(timer);timer=null;
-    if(visible && options.mode==='cycle' && !document.hidden)timer=setTimeout(advance,options.interval*1000);
-  }
   function advance(){
+    if(view!=='setup')return;
     if(options.mode==='off')options.mode='cycle';
-    options.scene=nextIndex();refresh();save();backdrop();schedule();
+    options.scene=nextIndex();refresh();save();backdrop();
   }
   function refresh(){
     for(const style of choices)$('choose-'+style).setAttribute('aria-pressed',String(options.style===style));
     $('scene-mode').value=options.mode;
-    $('scene-interval').value=String(options.interval);
-    $('scene-rate').hidden=options.mode!=='cycle';
     $('scene-canvas').hidden=$('round-canvas').hidden=options.style==='edge';
     $('preview-edges').hidden=options.style!=='edge';
     art.style.display=(view==='round'&&options.style!=='edge')?'none':'';
@@ -3961,13 +3953,9 @@ const Visuals=(()=>{
     options.style=style;refresh();save();
   };
   $('scene-mode').onchange=()=>{
-    options.mode=$('scene-mode').value;refresh();save();backdrop();schedule();
-  };
-  $('scene-interval').onchange=()=>{
-    options.interval=Number($('scene-interval').value);save();schedule();
+    options.mode=$('scene-mode').value;refresh();save();backdrop();
   };
   $('next-scene').onclick=advance;
-  document.addEventListener('visibilitychange',schedule);
   function settings(open){
     $('visual-music').classList.toggle('expanded',open);
     $('show-music').setAttribute('aria-expanded',String(open));
@@ -4011,7 +3999,11 @@ const Visuals=(()=>{
   }
   function screen(){
     const demo=active && view==='setup';
-    visible=demo||view==='round';
+    // Queue the next scene while results or the lobby are visible. A music
+    // change, tab switch or repeated screen refresh cannot advance the bag.
+    const playing=view==='round';
+    if(wasPlaying && !playing && options.mode==='cycle')options.scene=nextIndex();
+    wasPlaying=playing;
     if(demo){
       if(art.parentNode!==$('preview-edges'))$('preview-edges').append(art);
       if(frame===null)frame=requestAnimationFrame(preview);
@@ -4020,8 +4012,8 @@ const Visuals=(()=>{
       frame=null;
       if(art.parentNode===$('preview-edges'))$('pulse-preview').append(art);
     }
-    if(visible)backdrop();
-    refresh();schedule();
+    if(!playing)backdrop();
+    refresh();
   }
   function pane(open){
     $('setup').classList.toggle('visual-open',open);
