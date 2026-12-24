@@ -455,6 +455,28 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
  #scene-layer:after{background:linear-gradient(0deg,#000a,transparent 22% 80%,#000a),radial-gradient(ellipse 70% 37% at center,#02010dd9,#02010c28)}
 }
 @media(prefers-reduced-motion:reduce){.backdrop{transition:none}}
+
+#room-song-controls{margin:15px 0 13px;padding:14px 0 12px;border-block:1px solid #dbd9e4;color:#282638}
+.room-music-heading,.room-music-heading strong,#room-collection,#room-listener,#room-listener label{display:flex;align-items:center;gap:8px}
+.room-music-heading,#room-listener{justify-content:space-between;flex-wrap:wrap}
+.room-music-heading strong{font-size:.93rem}
+.room-music-heading svg{color:#7853db}
+#lobby #add-room-songs{background:#eee8ff;color:#4e3293;font-weight:550;border:1px solid #d6c9fa;border-radius:7px;font-size:.84rem;padding:7px 11px}
+#lobby #add-room-songs:enabled:hover{background:#e3dafe}
+#room-song-controls p,#room-song-controls .link{font-size:.8rem;line-height:1.45;margin:7px 0 0}
+#room-song-controls p{color:#615d70}
+#room-collection,#room-listener{font-size:.83rem;margin-top:11px}
+#room-collection .link{margin:0}
+#room-song-select{flex:1;min-width:0;border:1px solid #c7c6cf;border-radius:6px;padding:7px 8px;background:#fff}
+#room-song-name{font-weight:600;overflow-wrap:anywhere;font-size:.91rem;margin:10px 0 5px}
+#lobby #room-song-status{overflow-wrap:anywhere;color:#584988}
+#lobby #room-song-status[data-error=true]{color:#903c25}
+#room-listener input{accent-color:#6b43c1;cursor:pointer;margin:0}
+#room-music-volume{width:clamp(72px,21vw,106px)}
+#room-music-level{min-width:4ch;font-variant-numeric:tabular-nums}
+#pulse-controls #room-mute{font-size:inherit;background:#f2f0ff;color:#161531;border-color:transparent;min-width:8em}
+#pulse-controls #room-mute:enabled:hover{background:white}
+@media(max-width:420px){#lobby #add-room-songs{padding:6px 8px;font-size:.78rem}#room-listener label{gap:5px}#room-listener{font-size:.78rem}.room-music-heading strong{font-size:.86rem}}
 </style>
 </head>
 <body>
@@ -495,6 +517,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
         <button class="primary" type="submit" id="room-submit">Create room</button>
       </form>
       <p class="fine">All four operations have equal odds. Races stay out of your practice log and adaptive model. Players see your name, side, score and streaks. Anyone with the link or code can join before the start.</p>
+      <p class="fine" id="race-audio-note">Hosts can share a race song in the lobby. Music selected below plays only on your device.</p>
       <div id="race-music"></div>
     </div>
     <section id="sounds-pane" aria-label="Answer sound" hidden>
@@ -670,7 +693,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
           <audio id="map-player" controls preload="metadata" loop aria-label="Beatmap music"></audio>
         </div>
         <p id="pulse-help" role="status">Choose a local song, an .osz, or an .osu with its audio. Tap tempo sets a silent beat.</p>
-        <p id="pulse-privacy">Files stay on this device. For live audio, share only a music tab or app with sound enabled. The drill stops video immediately and never records.</p>
+        <p id="pulse-privacy">Personal music stays on this device. For live audio, share only a music tab or app with sound enabled. The drill stops video immediately and never records.</p>
       </details></div>
       <p hidden id="invalid" role="alert" class="error"></p>
       <div class="start-line">
@@ -734,6 +757,28 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
       <thead><tr><th>Player</th><th>Score</th><th>Best combo</th></tr></thead>
       <tbody id="players"></tbody>
     </table></div>
+        <section id="room-song-controls" hidden aria-label="Room music">
+      <div class="room-music-heading">
+        <strong><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6v4M4.8 3v10M8 1v14M11.2 4v8M14.5 6v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Room music</strong>
+        <button type="button" id="add-room-songs">Add songs for everyone</button>
+        <input type="file" id="room-song-files" accept="audio/*,.osz,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac" hidden multiple>
+      </div>
+      <p class="fine" id="room-sharing">Pick audio files or .osz beatmaps. The selected song goes directly to everyone who joins. Up to 20 MB and 10 minutes per track.</p>
+      <div id="room-collection" hidden>
+        <label for="room-song-select">Race song</label>
+        <select id="room-song-select"></select>
+        <button id="clear-room-songs" class="link" type="button">Clear</button>
+      </div>
+      <div id="room-song-name" hidden></div>
+      <p id="room-song-status" role="status" hidden></p>
+      <div id="room-listener" hidden>
+        <label><input type="checkbox" id="room-listen" checked>Play room music</label>
+        <label>Volume<input type="range" id="room-music-volume" min="0" max="100" step="5" value="40"><output id="room-music-level" for="room-music-volume">40%</output></label>
+      </div>
+      <button type="button" class="link" id="room-song-retry" hidden>Retry song</button>
+      <button type="button" class="link" id="room-unlock" hidden>Enable playback</button>
+    </section>
+
     <p id="race-help"></p>
     <div class="actions">
       <button class="primary" id="race-start">Start race</button>
@@ -898,6 +943,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
   </section>
   <aside id="pulse-controls" aria-label="Music pulse controls" hidden>
     <span id="pulse-message" role="status"></span>
+    <button type="button" id="room-mute" hidden>Mute music</button>
     <button id="map-pause" type="button" hidden>Play</button>
     <label>Intensity <input id="pulse-depth" type="range" min="0" max="100" step="5" value="100"><output id="pulse-percent" for="pulse-depth">100%</output></label>
     <button id="pulse-stop" type="button">Stop pulse</button>
@@ -1602,8 +1648,8 @@ function connectGuest(code, {onOpen, onData, onClose, onStatus}) {
 }
 
 
-// Session state is ephemeral. Only the room roster, team assignments, scores,
-// streaks and race settings cross the connection. No answers or practice history.
+// Session state is ephemeral. Optional audio travels separately from snapshots.
+// No individual answers or practice history cross the connection.
 const durations = [30,60,120,300];
 const capacity=8, pullLimit=10;
 const validTeam=team=>team==='blue'||team==='pink';
@@ -1645,7 +1691,7 @@ function validState(s) {
   }
   return ids.has(s.me) && s.me!==s.players[0].id;
 }
-function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onStatus=()=>{},onError=()=>{}}) {
+function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onStatus=()=>{},onError=()=>{},onSong=()=>{}}) {
   code=String(code).toUpperCase().replace(/[\s-]/g,'');
   if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) throw Error('Enter the 8-character room code.');
   name=cleanName(name) || (host?'Host':'Player');
@@ -1664,6 +1710,177 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
   // Keep reconnect credentials separate from the public roster.
   const seats = new Map();
   const bySocket = socket => state.players.find(p=>seats.get(p.id)?.socket===socket);
+  // Song buffers never enter the roster, game snapshots, logs, or storage.
+  // A selection has a private generation, each receiver a fresh transfer key.
+  // Old parts cannot enter a new buffer, even after a same-title replacement.
+  const partSize=12*1024, maxSong=20*1024*1024;
+  let track=null, incoming=null;
+  function isBuffer(v) {
+    return v && Object.prototype.toString.call(v)==='[object ArrayBuffer]';
+  }
+  function validSong(m,size) {
+    return validId(m.id) && whole(size,maxSong) && size>0 &&
+      typeof m.title==='string' && m.title.length>0 && m.title.length<=200 &&
+      typeof m.mime==='string' && /^(?:audio\/[a-z0-9.+_-]{1,50}|video\/(?:mp4|webm))$/i.test(m.mime);
+  }
+  function songEvent(e) {
+    if (!stopped) onSong(e);
+  }
+  function halt(x) {
+    if (x) {clearTimeout(x.timer);clearTimeout(x.pump);x.pump=null;}
+  }
+  function tell(x,status) {
+    // Throttle per-player UI updates while acknowledging every data packet.
+    const time=local();
+    if (status===x.status && time-x.last<90) return;
+    x.status=status;x.last=time;
+    songEvent({type:'status',id:track.id,playerId:x.id,status,received:x.ack,size:track.size});
+  }
+  function offer(p) {
+    const seat=seats.get(p.id);
+    if (!seat?.socket) return;
+    halt(seat.audio);seat.audio=null;
+    if (!track) {wire.send(seat.socket,{type:'audio',op:'clear'});return;}
+    const {id,title,mime,size,gen}=track;
+    const x=seat.audio={id:p.id,ack:0,sent:0,key:null,attempts:0};
+    wire.send(seat.socket,{type:'audio',op:'offer',id,title,mime,size,gen});
+    tell(x,'sending');
+  }
+  function setSong(file) {
+    if (!host || stopped || state.phase==='playing') return false;
+    if (file!==null && (!file || !isBuffer(file.bytes) || !validSong(file,file.bytes.byteLength))) return false;
+    track=file && {id:file.id,title:file.title,mime:file.mime,size:file.bytes.byteLength,
+      bytes:file.bytes,gen:random(12)};
+    for (const p of state.players) if (p.online&&!p.host) offer(p);
+    return true;
+  }
+  function sendParts(seat,x) {
+    if (x.pump!=null || x.sent>=track.size || x.sent-x.ack>=12*partSize) return;
+    // Leave room for score packets and clock sync. No more than 144 KiB is
+    // unacknowledged per peer. Reduce that to 36 KiB during a live round.
+    x.pump=setTimeout(()=>{
+      x.pump=null;
+      if (stopped || seat.audio!==x || x.status!=='sending' || !track) return;
+      const racing=state.phase==='playing';
+      const end=Math.min(track.size,x.ack+(racing?3:12)*partSize);
+      for (let i=0;i<(racing?1:4) && x.sent<end;i++) {
+        const at=x.sent;
+        const bytes=track.bytes.slice(at,at+partSize);
+        x.sent+=bytes.byteLength;
+        if (!wire.send(seat.socket,{type:'audio',op:'part',gen:track.gen,key:x.key,at,bytes})) return;
+      }
+      if (x.sent<end) sendParts(seat,x);
+    },state.phase==='playing'?24:0);
+  }
+  function hostAudio(p,m) {
+    const seat=seats.get(p.id),x=seat.audio;
+    if (!track || !x || m.gen!==track.gen || !validId(m.key)) return;
+    const size=track.size;
+    if (m.op==='request') {
+      if ((x.key && !['skip','error'].includes(x.status)) || x.attempts>=12 ||
+          !whole(m.at,size-1) || m.at%partSize!==0) return;
+      x.attempts++;x.key=m.key;
+      x.ack=x.sent=m.at;
+    } else if (m.op==='ack') {
+      if (x.key!==m.key || x.status!=='sending' || !whole(m.at,x.sent) ||
+          m.at<=x.ack || (m.at!==size && m.at%partSize!==0)) return;
+      x.ack=m.at;
+      if (x.ack===size) {halt(x);tell(x,'received');return;}
+    } else if (m.op==='status') {
+      if ((x.key && x.key!==m.key) || !['ready','received','skip','error'].includes(m.status)) return;
+      if (m.status==='ready'||m.status==='received') {
+        // A reconnected guest can already have the complete track.
+        if (x.key && x.ack!==size) return;
+        x.ack=x.sent=size;
+      }
+      x.key=m.key;
+      halt(x);tell(x,m.status);return;
+    } else return;
+    clearTimeout(x.timer);
+    x.timer=setTimeout(()=>{
+      if (seat.audio!==x || stopped) return;
+      halt(x);
+      wire.send(seat.socket,{type:'audio',op:'fail',key:x.key,gen:track.gen});
+      tell(x,'error');
+    },24000);
+    tell(x,'sending');
+    if (seat.audio===x && !stopped) sendParts(seat,x);
+  }
+  function guestMsg(x,op) {
+    return wire.send({type:'audio',op,gen:x.gen,key:x.key,at:x.at,status:x.status});
+  }
+  function songStatus(id,status) {
+    const x=incoming;
+    if (stopped || host || !x || x.id!==id) return false;
+    if (status==='retry') {
+      if (x.status!=='skip' && x.status!=='error') return false;
+      x.key=random(12);x.status='sending';
+      x.at=0;x.last=0;
+      return requestParts(x);
+    }
+    if (!['ready','skip','error'].includes(status) ||
+        (status==='ready' && x.status!=='received' && x.status!=='ready')) return false;
+    halt(x);
+    x.data=null;x.status=status;
+    return guestMsg(x,'status');
+  }
+  function guestFail(x) {
+    if (stopped || incoming!==x || x.status!=='sending') return;
+    songStatus(x.id,'error');
+    songEvent({type:'error',id:x.id});
+  }
+  function watchdog(x) {
+    clearTimeout(x.timer);
+    x.timer=setTimeout(()=>guestFail(x),24000);
+  }
+  function requestParts(x) {
+    if (stopped || incoming!==x || x.status!=='sending') return false;
+    try {x.data??=new Uint8Array(x.size);} catch {guestFail(x);return false;}
+    watchdog(x);
+    return guestMsg(x,'request');
+  }
+  function guestAudio(m) {
+    if (m.op==='clear') {
+      if (incoming) {halt(incoming);incoming=null;songEvent({type:'clear'});}
+      return;
+    }
+    if (m.op==='offer') {
+      if (!validId(m.gen) || !validSong(m,m.size)) return;
+      const {id,title,mime,size,gen}=m;
+      if (incoming?.gen===gen && incoming.id===id && incoming.size===size) {
+        // Resume the contiguous acknowledged prefix on a replacement socket.
+        if (incoming.status==='sending') requestParts(incoming);
+        else guestMsg(incoming,'status');
+        return;
+      }
+      halt(incoming);
+      const x=incoming={id,title,mime,size,gen,key:random(12),status:'sending',at:0,last:0};
+      songEvent({type:'offer',id,title,mime,size});
+      requestParts(x); // A synchronous skip in the offer callback cancels this.
+      return;
+    }
+    const x=incoming;
+    if (!x || x.gen!==m.gen || x.key!==m.key || x.status!=='sending') return;
+    if (m.op==='fail') return guestFail(x);
+    if (m.op!=='part') return;
+    if (m.at!==x.at || !(isBuffer(m.bytes) || ArrayBuffer.isView(m.bytes)) ||
+        m.bytes.byteLength!==Math.min(partSize,x.size-x.at)) return guestFail(x);
+    const chunk=ArrayBuffer.isView(m.bytes)?
+      new Uint8Array(m.bytes.buffer,m.bytes.byteOffset,m.bytes.byteLength):new Uint8Array(m.bytes);
+    x.data.set(chunk,x.at);
+    x.at+=chunk.length;
+    guestMsg(x,'ack');
+    const {id,title,mime,size}=x;
+    if (x.at===size || !x.last || local()-x.last>90) {
+      x.last=local();songEvent({type:'progress',id,received:x.at,size});
+    }
+    if (x!==incoming || x.status!=='sending' || stopped) return;
+    if (x.at===size) {
+      halt(x);x.status='received';
+      const bytes=x.data.buffer;x.data=null;
+      songEvent({type:'file',id,title,mime,bytes});
+    } else watchdog(x);
+  }
   function broadcast() {
     for (const p of state.players) {
       if (!p.online || p.host) continue;
@@ -1735,6 +1952,7 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
     const p=bySocket(socket);
     if (!p) return;
     const seat=seats.get(p.id);
+    halt(seat.audio);seat.audio=null;
     seat.socket=null;
     p.online=false;
     if (explicit) p.done=true;
@@ -1770,7 +1988,9 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
       }
       if (Number.isFinite(m.sent)) wire.send(socket,{type:'clock',sent:m.sent,time:local()});
       broadcast();
+      offer(p);
     } else if (p) {
+      if (m.type==='audio') return hostAudio(p,m);
       if (m.type==='ping' && Number.isFinite(m.sent)) wire.send(socket,{type:'clock',sent:m.sent,time:local()});
       if (m.type==='score') apply(p,m);
       if (m.type==='team' && m.round===state.round) assign(p.id,m.team);
@@ -1793,6 +2013,7 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
   }
   function receiveHost(m) {
     if (stopped || !m || typeof m!=='object') return;
+    if (m.type==='audio') return guestAudio(m);
     if (m.type==='clock' && Number.isFinite(m.time) && Number.isFinite(m.sent)) {
       // Estimate the offset from the fastest round trip. A slow packet
       // must never extend the timer mid-race.
@@ -1829,6 +2050,8 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
     if (stopped) return;
     stopped=true;
     clearTimeout(timer);
+    halt(incoming);incoming=null;track=null;
+    for (const seat of seats.values()) halt(seat.audio);
     if (host) {
       for (const seat of seats.values()) if (seat.socket) wire.send(seat.socket,{type:'reject',reason:'closed'});
     } else wire.send({type:'leave'});
@@ -1841,9 +2064,9 @@ function open({host=false,code,name,mode='ffa',duration=120,onState=()=>{},onSta
     wire=startHost(code,{onData:receive,onClose:disconnect,onStatus:status});
     emit();
   } else {
-    wire=connectGuest(code,{onOpen:join,onData:receiveHost,onClose:()=>clearTimeout(timer),onStatus:status});
+    wire=connectGuest(code,{onOpen:join,onData:receiveHost,onClose:()=>{clearTimeout(timer);halt(incoming);},onStatus:status});
   }
-  return {start,report,now,leave,chooseTeam,assign,retry(){if (!stopped) wire.retry();}};
+  return {start,report,now,leave,chooseTeam,assign,setSong,songStatus,retry(){if (!stopped) wire.retry();}};
 }
 return {code:makeRoomCode,open};
 })();
@@ -3180,7 +3403,7 @@ const Pulse=(()=>{
   const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const audio=$('map-player'),pause=$('map-pause'),chart=$('map-chart'),mode=$('map-mode');
   const trackBox=$('track-box'),songInput=$('song-input');
-  let ticket=0;
+  let ticket=0,personal=null;
   let session=null,paint=null,request=null,taps=[],prevFrame=-Infinity;
   function say(text){if(message.textContent!==text)message.textContent=text;}
   function draw(signal={}){
@@ -3191,7 +3414,28 @@ const Pulse=(()=>{
   function idle(){
     if(music.open && !session)draw();
   }
+  // Temporarily put the room analyser in the same rendering loop as a local
+  // track. Personal audio never enters the multiplayer connection.
+  function room(){
+    if(personal)return;
+    personal={source:session,message:message.textContent};
+    session?.player?.pause();
+    if(request!==null)cancelAnimationFrame(request);
+    session={kind:'room',phase:performance.now(),period:60000/128};
+    pause.hidden=true;$('pulse-stop').hidden=true;$('room-mute').hidden=false;
+    say('Room music');prevFrame=-Infinity;
+    request=requestAnimationFrame(animate);
+  }
+  function restore(){
+    if(!personal)return;
+    if(request!==null)cancelAnimationFrame(request);
+    request=null;
+    session=personal.source;say(personal.message);personal=null;
+    pause.hidden=!session?.player;$('pulse-stop').hidden=false;$('room-mute').hidden=true;
+    if(session && session.kind!=='pending' && !session.player?.paused)request=requestAnimationFrame(animate);
+  }
   function screen(enteringRound=false){
+    if(view!=='round')restore();
     // The silent default only runs during practice. An actual source always takes priority.
     if(enteringRound && !session && silent.checked){
       session={kind:'silent',phase:performance.now(),period:60000/128};
@@ -3219,6 +3463,7 @@ const Pulse=(()=>{
     Visuals.screen();
   }
   function stop(note){
+    restore();
     const old=session;session=null;ticket++;
     if(request!==null) cancelAnimationFrame(request);
     request=null;prevFrame=-Infinity;taps=[];
@@ -3257,7 +3502,14 @@ const Pulse=(()=>{
     if(t-prevFrame<(visible?(motion?.matches?65:15):180))return;
     prevFrame=t;
     let signal;
-    if(s.kind==='map'){
+    if(s.kind==='room'){
+      const ready=RoomPlayer.ready();
+      const blocked=RoomPlayer.blocked();
+      say(ready?'Room music':'Waiting for room music');
+      const text=blocked?'Enable music':RoomPlayer.volume()>0?'Mute music':'Unmute music';
+      if($('room-mute').textContent!==text)$('room-mute').textContent=text;
+      signal=ready&&!blocked?RoomPlayer.signal(t):PulseSignal.tapped(s.phase,s.period,t);
+    }else if(s.kind==='map'){
       if(!visible)return;
       signal=s.sample(audio.currentTime*1000);
     }else if(s.kind==='tap' || s.kind==='silent'){
@@ -3517,7 +3769,7 @@ const Pulse=(()=>{
     stop();
     if(view==='round')answer.focus({preventScroll:true});
   };
-  return {screen:()=>screen(view==='round'),stop};
+  return {screen:()=>screen(view==='round'),stop,room};
 })();
 
 // A twisted loop of light. Geometry and sparks depend only on playback time
@@ -4024,6 +4276,154 @@ const Visuals=(()=>{
   return {pane,feed,screen};
 })();
 
+// Multiplayer audio only. A decoded song survives rematches, but a playback
+// request belongs to exactly one load and is cancelled by stop or replacement.
+const RoomPlayer=(()=>{
+  const MiB=1024*1024;
+  let ctx=null,track=null,loading=false,version=0,request=null,live=null,level=.4;
+  const idle={levels:new Float32Array(32),age:Infinity,sound:false,energy:0,bass:0,beat:0,clock:0};
+
+  function detach(){
+    const old=live;
+    live=null;
+    if(!old)return;
+    try{old.source.stop();}catch{}
+    for(const node of [old.source,old.analyser,old.gain]){
+      try{node?.disconnect();}catch{}
+    }
+  }
+  function stop(){
+    request=null;
+    detach();
+  }
+  function clear(){
+    stop();
+    version++;
+    track=null;
+    loading=false;
+  }
+  function close(){
+    clear();
+    const old=ctx;
+    ctx=null;
+    if(!old)return;
+    old.onstatechange=null;
+    try{return old.close()?.catch(()=>{});}catch{}
+  }
+  function ensure(){
+    if(ctx && ctx.state!=='closed')return ctx;
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)throw new Error('This browser cannot play room audio.');
+    const audio=new Audio({latencyHint:'interactive'});
+    ctx=audio;
+    // A suspended audio clock freezes while the race clock keeps ticking.
+    // Recompute the offset on wake instead of playing from the old position.
+    audio.onstatechange=()=>{
+      if(audio!==ctx)return;
+      if(audio.state==='running')schedule();
+      else detach();
+    };
+    return audio;
+  }
+  function unlock(){
+    try{
+      const audio=ensure();
+      if(audio.state!=='running'){
+        const resumed=audio.resume();
+        resumed?.then(()=>{if(audio===ctx)schedule();},()=>{});
+      }
+      schedule();
+      return true;
+    }catch{return false;}
+  }
+  async function load(bytes){
+    clear();
+    const own=version;
+    function superseded(){
+      const abort=new Error('Room song changed.');
+      abort.name='AbortError';
+      return abort;
+    }
+    if(Object.prototype.toString.call(bytes)!=='[object ArrayBuffer]' || !bytes.byteLength)
+      throw new Error('Choose a nonempty audio file.');
+    if(bytes.byteLength>20*MiB)throw new Error('Choose a song up to 20 MiB.');
+    loading=true;
+    try{
+      const audio=ensure();
+      // Decoding can detach the input. The host still needs the original
+      // bytes to send to peers, including players who join the room later.
+      const decoded=await new Promise((resolve,reject)=>{
+        const promise=audio.decodeAudioData(bytes.slice(0),resolve,reject);
+        promise?.then(resolve,reject);
+      });
+      if(own!==version)throw superseded();
+      if(!Number.isFinite(decoded?.duration) || decoded.duration<=0)
+        throw new Error('This audio file has no playable content.');
+      if(decoded.duration>600 || decoded.length*decoded.numberOfChannels*4>256*MiB)
+        throw new Error('Choose a song of 10 minutes or less with up to 256 MiB of decoded audio.');
+      track=decoded;
+      schedule();
+      return track.duration;
+    }catch(error){
+      if(own!==version)throw superseded();
+      stop();
+      if(error?.name==='EncodingError')throw new Error('Cannot decode this song. Try MP3 or WAV.');
+      throw error;
+    }finally{
+      if(own===version)loading=false;
+    }
+  }
+  function schedule(){
+    if(live || !request || !track || ctx?.state!=='running')return;
+    try{
+      const lead=(request.startsAt-request.now())/1000;
+      if(!Number.isFinite(lead))return;
+      const when=ctx.currentTime+Math.max(0,lead);
+      const offset=Math.max(0,-lead)%track.duration;
+      const source=ctx.createBufferSource();
+      live={source,when,offset};
+      source.buffer=track;
+      source.loop=true;
+      const analyser=live.analyser=ctx.createAnalyser();
+      analyser.fftSize=2048;
+      analyser.smoothingTimeConstant=.23;
+      live.db=new Float32Array(analyser.frequencyBinCount);
+      live.detect=PulseSignal.create(ctx.sampleRate,analyser.fftSize);
+      const gain=live.gain=ctx.createGain();
+      gain.gain.value=level;
+      // Muting a player's speakers does not suppress the shared visualizer.
+      source.connect(analyser);
+      analyser.connect(gain);
+      gain.connect(ctx.destination);
+      source.start(when,offset);
+    }catch{detach();}
+  }
+  function start(startsAt,now){
+    if(!(loading || track) || !Number.isFinite(startsAt) || typeof now!=='function')return false;
+    // Score updates may repeat the same race timestamp. Do not restart it.
+    if(request?.startsAt!==startsAt)stop();
+    request={startsAt,now};
+    schedule();
+    return true;
+  }
+  function volume(value){
+    if(Number.isFinite(value)){
+      level=Math.min(1,Math.max(0,value));
+      if(live)live.gain.gain.value=level;
+    }
+    return level;
+  }
+  function signal(t){
+    if(!live || ctx.state!=='running' || ctx.currentTime<live.when)return idle;
+    live.analyser.getFloatFrequencyData(live.db);
+    const result=live.detect(live.db,t);
+    result.clock=2*((ctx.currentTime-live.when+live.offset)%track.duration);
+    return result;
+  }
+  return {unlock,load,start,stop,clear,close,volume,signal,
+    blocked:()=>!!ctx && ctx.state!=='running',ready:()=>!!track};
+})();
+
 function validateBackup(text){
   const data=JSON.parse(text);
   if(data.format!=='arithmetic-drill-backup-1'||!Array.isArray(data.problems)) throw Error('Choose a backup made by this drill.');
@@ -4203,6 +4603,208 @@ const RacePlay=(()=>{
 })();
 const RaceRoom=(()=>{
   let host=true,code='',net=null,state=null,countTimer=null,played='',tab='solo',returnTab='solo';
+  // Scoped to one lobby. Only the host can publish, and only the selected
+// file crosses the network. The rest of the selection stays on the host.
+const RoomSongs=(()=>{
+  const input=$('room-song-files'),select=$('room-song-select'),listen=$('room-listen');
+  const volume=$('room-music-volume'),status=$('room-song-status');
+  const peers=new Map(),max=20*1024*1024;
+  let list=[],song=null,generation=0,working=false,issue='',scheduled='',finished='',lastVolume=40;
+  const active=()=>state?.phase==='playing';
+  const clean=s=>String(s||'').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').trim().slice(0,140)||'Room track';
+  const titleFor=f=>clean(f.name.replace(/\.[^.]+$/,''));
+  const pct=(received,size)=>Math.floor(received*100/size);
+  function unlock(){
+    if(listen.checked)RoomPlayer.unlock();
+  }
+  function loudness(){
+    const n=Number(volume.value);
+    if(n>0)lastVolume=n;
+    RoomPlayer.volume(n/100);
+    $('room-music-level').textContent=n+'%';
+    $('room-mute').textContent=RoomPlayer.blocked()?'Enable music':n?'Mute music':'Unmute music';
+  }
+  volume.oninput=()=>{unlock();loudness();};
+  $('room-mute').onclick=()=>{
+    const blocked=RoomPlayer.blocked();unlock();
+    if(!blocked)volume.value=String(Number(volume.value)?0:lastVolume);
+    loudness();answer.focus({preventScroll:true});
+  };
+  function summary(){
+    if(working)return 'Preparing song…';
+    if(issue)return issue;
+    if(!song)return '';
+    if(host){
+      const guests=(state?.players||[]).filter(p=>!p.host&&p.online);
+      const counts={ready:listen.checked?1:0,skip:listen.checked?0:1,error:0};
+      const loading=[];
+      for(const p of guests){
+        const x=peers.get(p.id);
+        if(x && Object.hasOwn(counts,x.status))counts[x.status]++;
+        else loading.push(x?.status==='received'?'Preparing audio':'Sending '+(x?pct(x.received,x.size):0)+'%');
+      }
+      const parts=[counts.ready+' of '+(guests.length+1)+' ready'];
+      if(counts.skip)parts.push(counts.skip+' opted out');
+      if(counts.error)parts.push(counts.error+' unavailable');
+      if(loading.length)parts.push(loading.length===1?loading[0]:loading.length+' loading');
+      return parts.join(' · ');
+    }
+    if(!listen.checked)return 'Using your own audio settings.';
+    if(song.status==='sending')return 'Receiving song · '+pct(song.received,song.size)+'%';
+    if(song.status==='received')return 'Preparing song…';
+    if(song.status==='error')return 'Song unavailable. Retry or use your own audio.';
+    return RoomPlayer.blocked()?'Enable playback before the start.':'Ready · Music starts with the race.';
+  }
+  function paint(){
+    $('room-song-controls').hidden=!net||(!host&&!song)||active();
+    $('add-room-songs').hidden=!host;
+    $('room-sharing').hidden=!host;
+    $('room-collection').hidden=!host||!list.length;
+    $('room-song-name').textContent=song?.title||'';
+    $('room-song-name').hidden=host||!song;
+    $('room-listener').hidden=!song;
+    $('room-song-retry').hidden=host||song?.status!=='error'||!listen.checked;
+    $('room-unlock').hidden=!song||!listen.checked||!RoomPlayer.blocked();
+    volume.disabled=!listen.checked;
+    const text=summary();
+    if(status.textContent!==text)status.textContent=text;
+    status.hidden=!text;
+    status.dataset.error=String(!!issue||song?.status==='error');
+  }
+  function fill(index){
+    select.replaceChildren();
+    list.forEach((file,i)=>select.add(new Option(titleFor(file),String(i))));
+    select.value=list.length?String(index):'';
+  }
+  function reset(){
+    generation++;song=null;issue='';working=false;scheduled='';peers.clear();
+    RoomPlayer.clear();
+  }
+  function open(){
+    reset();finished='';list=[];fill(0);
+    listen.checked=true;unlock();loudness();paint();
+  }
+  function close(){
+    reset();list=[];fill(0);input.value='';RoomPlayer.close();paint();
+    $('room-song-controls').hidden=true;
+  }
+  function finish(){
+    if(active())finished=state.round;
+    scheduled='';RoomPlayer.stop();
+  }
+  function wanted(){
+    return active()&&finished!==state.round&&listen.checked&&song&&song.status!=='error'&&song.status!=='skip'
+      &&state.players.some(p=>p.id===state.me&&!p.done);
+  }
+  function sync(){
+    if(!wanted()){
+      if(scheduled)finish();
+    }else if(song.status==='ready'&&scheduled!==state.round){
+      RoomPlayer.start(state.startsAt,net.now);scheduled=state.round;
+    }
+    if(!active())paint();else $('room-song-controls').hidden=true;
+  }
+  function begin(){
+    sync();
+    if(wanted())Pulse.room();
+  }
+  async function choose(index){
+    if(!host||!net||active()||!list[index])return;
+    unlock();
+    const file=list[index];
+    if(song)net.setSong(null);
+    reset();working=true;paint();draw();
+    const seq=generation;
+    try{
+      let audio=file,title=titleFor(file);
+      if(/\.osz$/i.test(file.name)){
+        const [map]=await Beatmap.load([file]);
+        audio=map.audio;title=clean([map.artist,map.title].filter(Boolean).join(' — '));
+      }
+      if(seq!==generation)return;
+      if(!audio.size||audio.size>max)throw Error('Choose a nonempty song up to 20 MB.');
+      const mime=audio.type||'audio/mpeg';
+      if(!/^audio\//i.test(mime))throw Error('Choose an audio file or an .osz with audio.');
+      const bytes=await audio.arrayBuffer();
+      if(seq!==generation)return;
+      await RoomPlayer.load(bytes);
+      if(seq!==generation)return;
+      const id=(RaceNet.code()+RaceNet.code()).slice(0,12);
+      song={id,title,status:'ready'};
+      if(!net.setSong({id,title,mime,bytes}))throw Error('Unable to share this song. Try another audio file.');
+      select.options[index].textContent=title;
+    }catch(e){
+      if(seq!==generation)return;
+      reset();issue=e.name==='EncodingError'?'Cannot play that audio format. Try MP3 or WAV.':e.message||'Cannot play this track. Try another song.';
+    }finally{
+      if(seq===generation)working=false;
+      if(net){paint();draw();}
+    }
+  }
+  $('add-room-songs').onclick=()=>{if(host&&net&&!active())input.click();};
+  input.onchange=()=>{
+    const add=Array.from(input.files||[]);input.value='';
+    if(!host||!net||active()||!add.length)return;
+    const index=list.length;list.push(...add);fill(index);return choose(index);
+  };
+  select.onchange=()=>choose(Number(select.value));
+  $('clear-room-songs').onclick=()=>{
+    if(!host||!net||active())return;
+    net.setSong(null);reset();list=[];fill(0);paint();draw();
+  };
+  function retry(){
+    if(!song||!net||host)return;
+    song.status='sending';song.received=0;unlock();
+    if(!net.songStatus(song.id,'retry'))song.status='error';
+    paint();
+  }
+  $('room-song-retry').onclick=retry;
+  $('room-unlock').onclick=()=>{unlock();requestAnimationFrame(paint);};
+  listen.onchange=()=>{
+    if(!song||!net||active())return;
+    if(listen.checked){
+      unlock();
+      if(!host)retry();
+    }else if(!host){
+      generation++;song.status='skip';net.songStatus(song.id,'skip');RoomPlayer.clear();
+    }
+    paint();
+  };
+  async function decode(e){
+    const seq=++generation;
+    song.status='received';paint();
+    try{
+      await RoomPlayer.load(e.bytes);
+      if(generation!==seq)return;
+      song.status='ready';net.songStatus(e.id,'ready');sync();
+    }catch{
+      if(generation!==seq)return;
+      song.status='error';net.songStatus(e.id,'error');
+    }
+    paint();
+  }
+  function receive(e){
+    if(!net)return;
+    if(host){
+      if(e.type==='status'&&e.id===song?.id){peers.set(e.playerId,e);paint();}
+      return;
+    }
+    if(e.type==='clear'){reset();paint();return;}
+    if(e.type==='offer'){
+      reset();
+      song={id:e.id,title:clean(e.title),size:e.size,received:0,status:listen.checked?'sending':'skip'};
+      if(!listen.checked)net.songStatus(song.id,'skip');
+      paint();return;
+    }
+    if(!song||song.id!==e.id||!listen.checked)return;
+    if(e.type==='file')return decode(e);
+    if(e.type==='progress')song.received=e.received;
+    if(e.type==='error')song.status='error';
+    paint();
+  }
+  return {open,close,begin,receive,sync,finish,unlock,busy:()=>working};
+})();
+
   const cleanCode=s=>s.toUpperCase().replace(/[\s-]/g,'');
   const validCode=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
   function route(name){
@@ -4269,7 +4871,7 @@ const RaceRoom=(()=>{
     if(!net)return;
     clearTimeout(countTimer);countTimer=null;
     $('countdown').hidden=true;
-    net.leave();net=null;state=null;played='';
+    RoomSongs.close();net.leave();net=null;state=null;played='';
     if(run?.race){run=null;active=null;}
     show('setup');selectTab('multi');route('multi');
   }
@@ -4386,7 +4988,7 @@ const RaceRoom=(()=>{
     $('race-start').hidden=!host||playing;
     const teams=s.mode==='teams',emptySide=teams&&sides.some(side=>!players.some(p=>p.team===side));
     $('format-label').textContent=(teams?'Team tug-of-war':'Free-for-all')+' · '+s.duration+' seconds · Four operations';
-    $('race-start').disabled=players.length<2||emptySide;
+    $('race-start').disabled=players.length<2||emptySide||RoomSongs.busy();
     $('race-start').textContent=ended?'Rematch':'Start race';
     $('host-note').hidden=!host;
     $('race-csv').hidden=!(run?.race&&run.round===s.round&&run.rows.length&&view==='lobby');
@@ -4423,17 +5025,19 @@ const RaceRoom=(()=>{
     played=s.round;
     $('countdown').hidden=true;
     const game=net;
+    RoomSongs.begin();
     RacePlay.begin(s,game.now,(score,combo,best,done)=>{
       if(net!==game)return;
       if(!done&&state?.mode==='teams')track(state,state.players.find(p=>p.id===state.me));
       game.report(score,combo,best,done);
-      if(done)draw();
+      if(done){RoomSongs.finish();draw();}
     });
     board(s);
   }
   function received(snapshot){
     if(!net)return;
     state=snapshot;
+    RoomSongs.sync();
     if(state.phase!=='playing'){
       clearTimeout(countTimer);$('countdown').hidden=true;
       if(view==='round'&&run?.race)finish();
@@ -4461,8 +5065,9 @@ const RaceRoom=(()=>{
     $('room-heading').textContent=host?'Creating room…':'Joining room…';
     $('race-help').textContent='';
     status('connecting','Connecting…');
-    try{net=RaceNet.open({host,code,name,mode:$('race-mode').value,duration:+$('race-duration').value,onState:received,onStatus:status,onError:failed});}
+    try{net=RaceNet.open({host,code,name,mode:$('race-mode').value,duration:+$('race-duration').value,onState:received,onStatus:status,onError:failed,onSong:RoomSongs.receive});}
     catch(err){return error(err.message);}
+    RoomSongs.open();
     show('lobby');route('room='+code);
   });
   $('copy-room').onclick=async()=>{
@@ -4477,8 +5082,8 @@ const RaceRoom=(()=>{
     }
   };
   $('race-start').onclick=()=>{
-    if(host&&net){
-      SoundUI.unlock();
+    if(host&&net&&!RoomSongs.busy()){
+      SoundUI.unlock();RoomSongs.unlock();
       if(net.start(+$('race-duration').value))$('race-start').disabled=true;
     }
   };

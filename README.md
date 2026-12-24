@@ -8,7 +8,8 @@ Typing a correct answer advances the question automatically. Each solve earns on
 
 1. Choose **Multiplayer**, enter a name, choose a game mode and length, and create a private room.
 2. Copy the invite link or share the eight-character code privately. Keep the host tab open and wait for everyone to join.
-3. Start the countdown. Two to eight players see the same ordered problems and finish on the same clock. Choose **Rematch** for a fresh set.
+3. For shared music, choose **Add songs for everyone** in the lobby and pick the race song. Wait for the listeners to be ready.
+4. Click **Start race**. Two to eight players see the same ordered problems and finish on the same clock. Choose **Rematch** for a fresh set.
 
 **Free-for-all** awards one point per correct answer. The highest score when time runs out wins.
 
@@ -16,7 +17,15 @@ Typing a correct answer advances the question automatically. Each solve earns on
 
 All four operations have equal odds. Each player advances at their own speed. The first five solves establish a personal rolling average. To extend your streak, solve the next problem strictly faster than the previous five solves on average, without deleting or replacing a digit. A miss resets your streak. Every solve enters the next average. Race history stays in memory and never trains your solo model. You can export your last race before you leave or start a rematch.
 
-Rooms use WebRTC through PeerJS. The host coordinates the timer and standings. Only room information and game statistics go to other players. No player needs a microphone, account or camera. Peer connections can expose network addresses to other players. Use a trusted group and keep the invite private. These are casual races with client-reported scores. Some networks block direct connections. Two tabs in one browser can also connect locally. Append `?online=1#multi` to test the internet route without the local shortcut.
+Rooms use WebRTC through PeerJS. The host coordinates the timer and standings. Players receive room information, game statistics and any race song the host explicitly shares. No player needs a microphone, account or camera. Peer connections can expose network addresses to other players. Use a trusted group and keep the invite private. These are casual races with client-reported scores. Some networks block direct connections. Two tabs in one browser can also connect locally. Append `?online=1#multi` to test the internet route without the local shortcut.
+
+## Room music
+
+Hosts can select several songs, then choose one for each round. The first new song is selected immediately. The selected audio file, including any embedded metadata, and its title go directly to the room members, including anyone who joins later. Other files stay on the host’s device. Share only music you have permission to share. GitHub does not receive the audio.
+
+Use a browser-supported audio file such as MP3 or WAV, or an .osz beatmap from which the game extracts just the soundtrack. Each song can be up to 20 MiB and 10 minutes, with a 256 MiB decoded audio limit. Music starts at the end of the countdown and loops as needed. A player still loading during a race joins the song at the current position. The visualizer reacts to the audio.
+
+Each listener controls their volume. Use **Mute music** to silence playback while keeping the visualizer, or uncheck **Play room music** in the lobby to use your personal audio settings. **Clear** removes the selection for the room. The drill keeps room songs in memory and drops them when you leave.
 
 ## Solo
 
@@ -24,7 +33,7 @@ Solo has independent settings, a median-based combo and optional adaptive sampli
 
 ## Music and backgrounds
 
-Compare **Neon trails**, **Particle orb** and **Spectrum** on the **Visuals** tab. **Neon trails** is the default for solo and multiplayer. You can also choose **Edge glow** or either of the other two effects. All three previews use the same 128 BPM demo until you choose a song, beatmap or live audio source. Music files stay on your device.
+Compare **Neon trails**, **Particle orb** and **Spectrum** on the **Visuals** tab. **Neon trails** is the default for solo and multiplayer. You can also choose **Edge glow** or either of the other two effects. All three previews use the same 128 BPM demo until you choose a song, beatmap or live audio source. Your personal music stays on your device.
 
 **Shuffle each round** picks one of four anime backgrounds and holds it for the whole round. Use **Next scene** before starting, select **Keep current** to pin a favorite across rounds, or select **Black**. These previews do not record scores or train the adaptive model.
 
