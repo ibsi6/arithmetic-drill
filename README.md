@@ -1,6 +1,6 @@
 # Arithmetic Drill
 
-[Play solo](https://ibsi6.github.io/arithmetic-drill/) · [Free-for-all](https://ibsi6.github.io/arithmetic-drill/#multi) · [Team tug-of-war](https://ibsi6.github.io/arithmetic-drill/#teams) · [Preview sounds](https://ibsi6.github.io/arithmetic-drill/#sounds)
+[Play solo](https://ibsi6.github.io/arithmetic-drill/) · [Free-for-all](https://ibsi6.github.io/arithmetic-drill/#multi) · [Team tug-of-war](https://ibsi6.github.io/arithmetic-drill/#teams) · [Preview sounds](https://ibsi6.github.io/arithmetic-drill/#sounds) · [Preview visuals](https://ibsi6.github.io/arithmetic-drill/#visuals)
 
 Typing a correct answer advances the question automatically. Each solve earns one point. Combos change the visual effects and sound pitch only.
 
@@ -22,10 +22,14 @@ Rooms use WebRTC through PeerJS. The host coordinates the timer and standings. O
 
 Solo has independent settings, a median-based combo and optional adaptive sampling. Problems, solve times, deletions and digit timing stay in this browser. Use **Back up or restore history** to transfer data from the offline HTML file. Save the backup there and restore it once here. Existing records are kept and duplicates are skipped.
 
-To use your own music, choose **Music pulse & beatmaps** and load a local beatmap archive. Music files remain on your device.
+## Music and backgrounds
+
+Compare **Neon trails**, **Particle orb** and **Spectrum** on the **Visuals** tab. Select an effect for solo and multiplayer or keep **Edge glow**. All three previews use the same 128 BPM demo until you choose a song, beatmap or live audio source. Music files stay on your device.
+
+Four original anime backgrounds appear in shuffled order. Change the interval, skip a scene, keep the current image or select **Black**. These previews do not record scores or train the adaptive model.
 
 ## Answer sound
 
-The game plays one short sound on each correct answer. Glass is the default. The same sample rises in pitch with the combo, then returns to its base pitch when the streak breaks. Use **Sounds** to try the progression, set volume or mute the sound. Preferences stay in this browser.
+The game plays one short sound on each correct answer. Spark is the default. The same sample rises in pitch with the combo, then returns to its base pitch when the streak breaks. Use **Sounds** to try the progression, set volume or mute the sound. Preferences stay in this browser.
 
 The sounds are edited from Kenney’s [Interface Sounds](https://kenney.nl/assets/interface-sounds) and [Digital Audio](https://kenney.nl/assets/digital-audio), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The game loads [PeerJS](https://github.com/peers/peerjs) for internet rooms.

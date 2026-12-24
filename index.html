@@ -394,6 +394,68 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
 #ching-picks{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
 #ching-picks button{flex:1;font-size:.86rem;border:1px solid #d1cfdc;border-radius:7px;padding:8px 9px}
 #setup #ching-picks [aria-pressed=true]{background:#e9deff;color:#52289c;border-color:#9872d8}
+
+#setup .mode-nav{grid-template-columns:1fr 1.4fr 1.1fr 1fr}
+#setup.visual-open{width:min(100%,864px);margin-block:clamp(6px,2vh,20px);padding-block:20px}
+#setup.visual-open .mode-nav{margin:14px 0 17px}
+.visual-head,.scene-row,.v-music{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.visual-head{justify-content:space-between}
+.visual-head h2{font-size:1.03rem;letter-spacing:-.022em;margin:0}
+#demo-source{font-size:.82rem;color:#5c586a;overflow-wrap:anywhere}
+#v-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+#setup #v-choices button{border:0;border-radius:10px;overflow:hidden;background:#06060d;color:#f6f7ff;padding:0;display:flex;flex-direction:column;align-items:stretch}
+#v-choices canvas{display:block;width:100%;height:clamp(80px,16vh,158px)}
+#v-choices span{display:block;background:#181821;color:#e9e9f2;padding:8px 2px;font-weight:550;font-size:.86rem}
+#setup #v-choices button[aria-pressed=true]{outline:3px solid #8656ed;outline-offset:1px}
+#v-choices button[aria-pressed=true] span{background:#5335a2;color:#fff}
+#v-choices button:hover span{background:#373549;color:white}
+.scene-title{margin:18px 0 9px}
+#setup #choose-edge{border:1px solid #cbc8d9;border-radius:18px;padding:5px 13px;font-size:.82rem}
+#setup #choose-edge[aria-pressed=true]{background:#eae3ff;border-color:#b99ee8;color:#5227a6}
+#scene-preview{isolation:isolate;position:relative;border-radius:11px;background:black;overflow:hidden;height:clamp(185px,32vh,335px);color:white}
+#scene-layer,#preview-edges,#scene-canvas,#round-canvas,.backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene-layer{overflow:hidden;z-index:-2;isolation:isolate}
+.backdrop{z-index:-2;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.15s ease}
+.backdrop.on{opacity:1}
+#scene-layer:after,#scene-preview:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(0deg,#0008,transparent 22% 83%,#0009),radial-gradient(ellipse 48% 80% at center,#00000acc 5%,#02020b80 48%,#02010c0a 83%)}
+#pulse-stage{background:transparent}
+#pulse-art>rect{fill:transparent}
+#scene-canvas,#round-canvas,#preview-edges{mix-blend-mode:screen}
+#round .strip,#round .status-bar,#round #live-scores,#round #end,#round #mute-round{text-shadow:0 1px 3px #000,0 0 13px #000,0 1px 7px #000}
+.v-mock{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1;pointer-events:none;
+ text-shadow:0 0 13px #000,0 1px 3px #000;font-size:clamp(20px,3.3vw,32px)}
+.v-mock b{font:italic 900 1.27em/1 'Arial Black',Arial,sans-serif;text-shadow:0 0 14px #8ac0ff9e;letter-spacing:-.045em}
+.v-mock small{font-size:.32em;color:#dddeeb;letter-spacing:.25em;font-weight:600;margin:.42em 0 1.6em}
+.v-mock span{font-weight:600;letter-spacing:-.025em}
+.v-mock strong{display:inline-block;background:#09090cf2;margin-left:.3em;width:3.58em;padding:.22em 0;text-align:center;border-radius:.21em;border:1px solid #dbdaff;box-shadow:0 0 12px #a083ff99}
+.scene-row{margin:15px 0 16px;padding-bottom:15px;border-bottom:1px solid #dad9e2;gap:9px}
+#setup .scene-row label{display:inline-flex;align-items:center;gap:7px;color:#525064;font-size:.84rem}
+#scene-rate{margin-left:auto}
+#setup .scene-row select,#setup .scene-row button,#visual-song{font-size:.87rem;padding:7px 10px;border-radius:7px;border:1px solid #cac9d1;color:#25242d}
+#visual-music{display:none;border-top:1px solid #dad9e2;margin-top:16px}
+#visual-music.expanded{display:block}
+#visual-music #music{max-width:none}
+#visual-music :is(summary,#pulse-preview,#load-song){display:none}
+#track-box{margin-top:12px}
+#track-name{display:block;overflow-wrap:anywhere;font-size:.88rem}
+#track-player{display:block;width:100%;height:40px;margin-top:7px}
+@media(max-width:620px){
+ #setup .mode-nav button{font-size:.8rem;padding:7px 1px}
+ #setup .mode-nav svg{display:none}
+ #setup.visual-open{padding:17px 12px}
+ #scene-rate{margin-left:0}
+ #v-choices{gap:7px}
+ #v-choices canvas{height:clamp(76px,26vw,140px)}
+ #v-choices span{font-size:clamp(.69rem,2.8vw,.82rem)}
+ #scene-preview{height:clamp(168px,54vw,264px)}
+ .visual-head,.v-music{gap:8px}
+ #setup .scene-row label,#setup .scene-row select,#setup .scene-row button,#visual-song,#setup #show-music{font-size:.8rem}
+ #setup .scene-row select,#setup .scene-row button,#visual-song,#setup #visual-done{padding:7px}
+ #demo-source{font-size:.73rem}
+ #scene-layer:after{background:linear-gradient(0deg,#000a,transparent 22% 80%,#000a),radial-gradient(ellipse 70% 37% at center,#02010dd9,#02010c28)}
+}
+@media(prefers-reduced-motion:reduce){.backdrop{transition:none}}
 </style>
 </head>
 <body>
@@ -404,6 +466,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
       <button id="solo-tab" type="button" aria-pressed="true">Solo</button>
       <button id="multi-tab" type="button" aria-pressed="false">Multiplayer</button>
       <button id="sounds-tab" type="button" aria-pressed="false"><svg width="17" height="15" viewBox="0 0 17 15" aria-hidden="true"><path d="M1.5 6v3M5 3v9M8.5 1v13M12 4v7M15.5 6v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Sounds</button>
+      <button id="visuals-tab" type="button" aria-pressed="false">Visuals</button>
     </nav>
     <div id="multi-pane" hidden>
       <p>Invite up to seven friends to a private room. Everyone gets the same questions in the same order.</p>
@@ -455,6 +518,28 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
       </div>
       <p id="audio-message" role="status"></p>
       <div class="sound-head"><span id="sound-selected">Applies to solo and multiplayer</span><button id="sound-done" class="primary">Done</button></div>
+    </section>
+
+        <section id="visuals-pane" aria-label="Visuals" hidden>
+      <div class="visual-head"><h2>Music visualizer</h2><span id="demo-source">Preview · 128 BPM</span></div>
+      <div id="v-choices">
+        <button id="choose-trails" type="button" aria-pressed="false"><canvas id="compare-trails" aria-hidden="true"></canvas><span>Neon trails</span></button>
+        <button id="choose-orb" type="button" aria-pressed="false"><canvas id="compare-orb" aria-hidden="true"></canvas><span>Particle orb</span></button>
+        <button id="choose-spectrum" type="button" aria-pressed="false"><canvas id="compare-spectrum" aria-hidden="true"></canvas><span>Spectrum</span></button>
+      </div>
+      <div class="visual-head scene-title"><h2>Round preview</h2><button type="button" id="choose-edge" aria-pressed="true">Edge glow</button></div>
+      <div id="scene-preview" aria-label="Sample round with no score tracking">
+        <canvas id="scene-canvas" aria-hidden="true"></canvas>
+        <div id="preview-edges" aria-hidden="true"></div>
+        <div class="v-mock"><b>7×</b><small>COMBO</small><span>47 + 38 = <strong>8</strong></span></div>
+      </div>
+      <div class="scene-row">
+        <label>Background<select id="scene-mode"><option value="cycle">Shuffle</option><option value="hold">Keep current</option><option value="off">Black</option></select></label>
+        <button id="next-scene" type="button">Next scene</button>
+        <label id="scene-rate">Change every<select id="scene-interval"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="45">45 s</option><option value="90">90 s</option></select></label>
+      </div>
+      <div class="visual-head"><div class="v-music"><button id="visual-song" type="button">Play a song</button><button type="button" class="link" id="show-music">Music settings</button></div><button id="visual-done" class="primary" type="button">Done</button></div>
+      <div id="visual-music"></div>
     </section>
 
     <div id="solo-pane">
@@ -513,7 +598,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
       </details>
 
       <div id="solo-music"><details id="music">
-        <summary>Music pulse &amp; beatmaps <span id="pulse-state">Edge glow</span></summary>
+        <summary>Music &amp; beatmaps <span id="pulse-state">128 BPM</span></summary>
         <div id="pulse-preview" aria-hidden="true">
           <!-- Preview and round use the same edge lighting. -->
           <svg id="pulse-art" viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -567,10 +652,16 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
         </div>
         <label class="silent-option"><input id="edge-default" type="checkbox" checked> Pulse at 128 BPM when no music is loaded</label>
         <div class="music-actions">
-          <button type="button" id="load-map" class="primary">Load beatmap</button>
+          <button type="button" id="load-song" class="primary">Play a song</button>
+          <input type="file" id="song-input" accept="audio/*" hidden>
+          <button type="button" id="load-map">Load beatmap</button>
           <input type="file" id="map-input" accept=".osz,.osu,.mp3,.ogg,.oga,.m4a,.aac,.opus,.wav,.flac,.mp4,.webm" multiple hidden>
           <button type="button" id="connect-audio">Connect audio</button>
           <button type="button" id="tap-beat">Tap tempo</button>
+        </div>
+        <div id="track-box" hidden>
+          <strong id="track-name"></strong>
+          <audio id="track-player" controls preload="metadata" loop aria-label="Song"></audio>
         </div>
         <div id="map-options" hidden>
           <strong id="song-name"></strong>
@@ -580,7 +671,7 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
           </div>
           <audio id="map-player" controls preload="metadata" loop aria-label="Beatmap music"></audio>
         </div>
-        <p id="pulse-help" role="status">Load an .osz or select an .osu with its audio to sync Edge glow to the music. Tap tempo to set a silent beat.</p>
+        <p id="pulse-help" role="status">Choose a local song, an .osz, or an .osu with its audio. Tap tempo sets a silent beat.</p>
         <p id="pulse-privacy">Files stay on this device. For live audio, share only a music tab or app with sound enabled. The drill stops video immediately and never records.</p>
       </details></div>
       <p hidden id="invalid" role="alert" class="error"></p>
@@ -686,7 +777,8 @@ body.pulse-enabled main:has(#round:not([hidden])){padding:0}
   </section>
 
   <section id="round" aria-label="Timed practice" hidden>
-    <div id="pulse-stage" aria-hidden="true" hidden></div>
+    <div id="scene-layer" aria-hidden="true"></div>
+    <div id="pulse-stage" aria-hidden="true" hidden><canvas id="round-canvas"></canvas></div>
     <div class="status-bar">
       <div role="timer">Time left <b id="clock"></b></div>
       <div class="pace">
@@ -1815,12 +1907,12 @@ const Rewards = (() => {
       src.stop(now+.007);
     } catch { try { src.stop(); } catch {} }
   }
-  function play(streak=0,volume=.55,id='glass') {
+  function play(streak=0,volume=.55,id='spark') {
     if (!Number.isFinite(volume) || volume<=0 || !unlock()) return false;
     try {
       const src = context.createBufferSource();
       const gain = context.createGain();
-      src.buffer = buffers.get(id) || buffers.get('glass');
+      src.buffer = buffers.get(id) || buffers.get('spark');
       src.playbackRate.value = rate(streak);
       gain.gain.value = Math.min(1,volume);
       src.connect(gain);
@@ -2433,7 +2525,7 @@ document.addEventListener('keydown',e=>{
     else if(view==='results') show('setup');
     else if(view==='history-view') closeHistory();
     else if(view==='inspector') show('setup');
-  } else if (e.key==='Enter' && view==='setup' && e.target===document.body) {
+  } else if (e.key==='Enter' && view==='setup' && !$('solo-pane').hidden && e.target===document.body) {
     e.preventDefault(); form.requestSubmit();
   } else if(view==='round' && e.target===answer && e.key==='Enter' && active && active.entered_answer) {
     e.preventDefault();
@@ -3089,12 +3181,14 @@ const Pulse=(()=>{
   const silent=$('edge-default'),percent=$('pulse-percent');
   const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const audio=$('map-player'),pause=$('map-pause'),chart=$('map-chart'),mode=$('map-mode');
+  const trackBox=$('track-box'),songInput=$('song-input');
   let ticket=0;
   let session=null,paint=null,request=null,taps=[],prevFrame=-Infinity;
   function say(text){if(message.textContent!==text)message.textContent=text;}
   function draw(signal={}){
     paint??=makeEdgeGlow();
     paint(signal,Number(depth.value||100)/100,!!motion?.matches);
+    Visuals.feed(signal,Number(depth.value||100)/100,!!motion?.matches);
   }
   function idle(){
     if(music.open && !session)draw();
@@ -3113,36 +3207,45 @@ const Pulse=(()=>{
     }
     const enabled=!!session && session.kind!=='pending';
     const playing=enabled && view==='round';
-    if(session?.kind==='map'){
+    if(session?.player){
       if(playing && !session.inRound)playSong();
-      else if(!playing && session.inRound)audio.pause();
+      else if(!playing && session.inRound)session.player.pause();
       session.inRound=playing;
     }
-    // Keep the centered black round when a source is paused or disconnected.
+    // Keep the centered round layout when a source is paused or disconnected.
     $('round').classList.toggle('music-on',view==='round');
     document.body.classList.toggle('pulse-enabled',enabled);
     controls.hidden=!enabled;
     stage.hidden=!playing;
     if(enabled || paint) (playing?stage:preview).append($('pulse-art'));
+    Visuals.screen();
   }
   function stop(note){
     const old=session;session=null;ticket++;
     if(request!==null) cancelAnimationFrame(request);
     request=null;prevFrame=-Infinity;taps=[];
+    if(old?.player){
+      old.player.pause();
+      old.player.removeAttribute('src');
+      old.player.load();
+      if(old.url)URL.revokeObjectURL(old.url);
+      if(old.kind==='map')chart.replaceChildren();
+      if(old.kind==='song'){
+        // A media element can be bound to only one MediaElementSource, even
+        // after its AudioContext closes. Give the next song a fresh player.
+        old.player.replaceWith(old.player.cloneNode(false));
+        $('track-name').textContent='';
+      }
+    }
     if(old?.ctx){
       old.track?.stop();
       old.source?.disconnect();
       old.analyser?.disconnect();
       old.ctx.close().catch(()=>{});
     }
-    if(old?.kind==='map'){
-      audio.pause();audio.removeAttribute('src');audio.load();
-      URL.revokeObjectURL(old.url);
-      chart.replaceChildren();
-    }
-    $('map-options').hidden=pause.hidden=true;
+    trackBox.hidden=$('map-options').hidden=pause.hidden=true;
     $('load-map').disabled=false;
-    status.textContent=silent.checked?'Edge glow':'Off';help.textContent=note||original;
+    status.textContent=silent.checked?'Music pulse':'Off';help.textContent=note||original;
     btn.disabled=false;btn.textContent='Connect audio';
     screen();idle();
   }
@@ -3150,7 +3253,7 @@ const Pulse=(()=>{
     const s=session;
     request=null;
     if(!s || s.kind==='pending')return;
-    if(s.kind==='map' && audio.paused){draw();return;}
+    if(s.player?.paused){draw();return;}
     request=requestAnimationFrame(animate);
     const visible=view==='round'||(view==='setup'&&music.open);
     if(t-prevFrame<(visible?(motion?.matches?65:15):180))return;
@@ -3162,12 +3265,16 @@ const Pulse=(()=>{
     }else if(s.kind==='tap' || s.kind==='silent'){
       signal=PulseSignal.tapped(s.phase,s.period,t);
     }else{
-      if(s.track.readyState==='ended'){
+      if(s.track?.readyState==='ended'){
         stop('Audio sharing ended. You can reconnect or tap the beat.');return;
       }
       s.analyser.getFloatFrequencyData(s.db);
       signal=s.detect(s.db,t);
-      signal.clock=t/500;
+      signal.clock=s.kind==='song'?s.player.currentTime*2:t/500;
+      if(s.kind==='song'){
+        if(visible)draw(signal);
+        return;
+      }
       if(signal.sound) s.lastSound=t;
       const quiet=t-s.lastSound>3200;
       if(quiet!==s.quiet || signal.sound&&!s.heard){
@@ -3184,20 +3291,34 @@ const Pulse=(()=>{
   function launch(){
     prevFrame=-Infinity;
     screen();
-    if(request===null && (session.kind!=='map'||!audio.paused))request=requestAnimationFrame(animate);
+    if(request===null && !session.player?.paused)request=requestAnimationFrame(animate);
+  }
+  function resumeSong(s){
+    if(!s.ctx || s.ctx.state==='running')return;
+    s.ctx.resume().catch(()=>{
+      if(session===s){s.player.pause();say('Press Play to start the music');}
+    });
   }
   function playSong(){
     const live=session;
-    if(live?.kind!=='map'||!audio.paused)return;
-    audio.play().catch(e=>{
+    if(!live?.player)return;
+    resumeSong(live);
+    if(!live.player.paused)return;
+    live.player.play().catch(e=>{
       if(session===live && e.name!=='AbortError')say('Press Play to start the music');
     });
   }
-  function songStatus(){
-    if(session?.kind!=='map')return;
-    pause.textContent=audio.paused?'Play':'Pause';
-    say(audio.paused?'Music paused':mode.value==='hits'?'Mapped hits':'Song beats');
-    if(audio.paused){
+  function songStatus(event){
+    const s=session;
+    if(!s?.player || (event && event.target!==s.player))return;
+    const paused=s.player.paused;
+    pause.textContent=paused?'Play':'Pause';
+    if(s.kind==='song'){
+      status.textContent=paused?'Song paused':'Local song';
+      if(!paused)resumeSong(s);
+    }
+    say(paused?'Music paused':s.kind==='song'?'Local song':mode.value==='hits'?'Mapped hits':'Song beats');
+    if(paused){
       if(request!==null)cancelAnimationFrame(request);
       request=null;
       draw();
@@ -3206,6 +3327,50 @@ const Pulse=(()=>{
       request=requestAnimationFrame(animate);
     }
   }
+  function analyse(s){
+    s.analyser=s.ctx.createAnalyser();
+    s.analyser.fftSize=2048;
+    s.analyser.smoothingTimeConstant=.23;
+    s.source.connect(s.analyser);
+    s.db=new Float32Array(s.analyser.frequencyBinCount);
+    s.detect=PulseSignal.create(s.ctx.sampleRate,s.analyser.fftSize);
+  }
+  function loadSong(file){
+    if(!file || view!=='setup')return;
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio){help.textContent='This browser cannot analyse a song. Try a beatmap or Tap tempo.';return;}
+    stop();
+    const player=$('track-player'),s=session={kind:'song',player};
+    const failed=()=>{
+      if(session===s)stop('Could not play this song. Choose a supported audio file such as an MP3 or WAV.');
+    };
+    try{
+      s.ctx=new Audio({latencyHint:'interactive'});
+      s.source=s.ctx.createMediaElementSource(player);
+      analyse(s);
+      // Only local media needs an audio output. Shared audio already plays
+      // in its original tab, so routing that source back would cause echo.
+      s.analyser.connect(s.ctx.destination);
+      player.addEventListener('play',songStatus);
+      player.addEventListener('pause',songStatus);
+      player.addEventListener('error',failed);
+      player.volume=.4;
+      s.url=URL.createObjectURL(file);
+      player.src=s.url;
+      $('track-name').textContent=file.name;
+      trackBox.hidden=pause.hidden=false;
+      help.textContent='The visualizer follows the song on this device. Seek to any point before starting a round.';
+      songStatus();
+      launch();
+      playSong();
+    }catch{failed();}
+  }
+  $('load-song').onclick=()=>songInput.click();
+  songInput.onchange=e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    loadSong(file);
+  };
   function selectMap(){
     const s=session;
     if(s?.kind!=='map')return;
@@ -3222,7 +3387,7 @@ const Pulse=(()=>{
     s.sample=MapTiming.create(map,mode.value);
     $('song-name').textContent=[map.artist,map.title].filter(Boolean).join(' — ');
     status.textContent='Beatmap ready';
-    help.textContent='Edge glow follows the selected timing. Start a round to play from the current position.';
+    help.textContent='The visualizer follows the selected timing. Start a round to play from the current position.';
     songStatus();
   }
   async function loadMap(files){
@@ -3235,7 +3400,7 @@ const Pulse=(()=>{
       if(token!==ticket)return;
       if(view!=='setup'){help.textContent=original;return;}
       stop();
-      session={kind:'map',maps};
+      session={kind:'map',maps,player:audio};
       chart.replaceChildren();
       maps.forEach((m,i)=>chart.add(new Option(m.difficulty,String(i))));
       chart.value='0';mode.value='beats';
@@ -3264,7 +3429,7 @@ const Pulse=(()=>{
     }
   });
   pause.onclick=()=>{
-    if(audio.paused)playSong();else audio.pause();
+    if(session?.player?.paused)playSong();else session?.player?.pause();
     if(view==='round')answer.focus({preventScroll:true});
   };
   function tap(){
@@ -3323,13 +3488,7 @@ const Pulse=(()=>{
       }
       if(session!==s)return;
       s.source=s.ctx.createMediaStreamSource(new MediaStream([track]));
-      s.analyser=s.ctx.createAnalyser();
-      s.analyser.fftSize=2048;
-      s.analyser.smoothingTimeConstant=.23;
-      s.source.connect(s.analyser);
-      // No output connection. The music player remains the only audible source.
-      s.db=new Float32Array(s.analyser.frequencyBinCount);
-      s.detect=PulseSignal.create(s.ctx.sampleRate,s.analyser.fftSize);
+      analyse(s);
       s.label=surface==='browser'?'Tab audio':surface==='window'?'Window audio':'Shared audio';
       s.kind='live';s.lastSound=performance.now();s.quiet=false;
       btn.disabled=false;btn.textContent='Change source';
@@ -3347,11 +3506,11 @@ const Pulse=(()=>{
   $('tap-beat').onclick=tap;
   music.addEventListener('toggle',idle);
   silent.addEventListener('change',()=>{
-    if(!session)status.textContent=silent.checked?'Edge glow':'Off';
+    if(!session)status.textContent=silent.checked?'Music pulse':'Off';
   });
   depth.addEventListener('input',()=>{
     percent.textContent=depth.value+'%';
-    if(!session || (session.kind==='map' && audio.paused))draw();
+    if(!session || session.player?.paused)draw();
   });
   depth.addEventListener('pointerup',()=>{if(view==='round')answer.focus({preventScroll:true});});
   depth.addEventListener('click',e=>{if(view==='round' && e.detail)answer.focus({preventScroll:true});});
@@ -3361,6 +3520,516 @@ const Pulse=(()=>{
     if(view==='round')answer.focus({preventScroll:true});
   };
   return {screen:()=>screen(view==='round'),stop};
+})();
+
+// A twisted loop of light. Geometry and sparks depend only on playback time
+// and the current signal, so separate previews and seeks never share a trail.
+function paintTrails(ctx,w,h,t,s,amount,reduced,play) {
+  if (!(amount>0 && w>0 && h>0)) return;
+  const {sin,cos,PI,min,max,abs}=Math, tau=2*PI, short=min(w,h);
+  const unit=n=>min(1,max(0,n||0));
+  const beat=unit(s.beat), bass=unit(s.bass), energy=unit(s.energy);
+  const age=max(0,s.age??Infinity);
+  const motion=reduced ? .075 : 1, time=reduced?0:t;
+  const power=unit(amount)**.72, kick=motion*power*(.8*beat+.2*bass);
+  let air=0;
+  if (s.levels) for (let i=16;i<32;i++) air+=unit(s.levels[i])/16;
+  const hue=184+26*sin(time*.17)+12*sin(time*.31);
+  const tint=(n,l,a)=>'hsla('+n+',100%,'+l+'%,'+unit(a)+')';
+  const phase=.54*sin(time*.61)+.34*cos(time*.29);
+  const twist=.5*cos(time*.43)+.26*sin(time*.89);
+  const focus=.28+.54*sin(time*.57);
+  const swell=.051+.043*motion*energy+.016*kick;
+  const scale=max(.6,short/460), bright=power*(play ? .78 : 1);
+  const opacity=bright*(.61+.23*motion*energy+.31*kick);
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+
+  // A narrow core and wider, cooler wisps use the same chromatic transition.
+  // Lower luminance at mid-screen keeps the live equation clear.
+  function spectrum(light,shift) {
+    const g=ctx.createLinearGradient(0,0,w,0);
+    for (const [x,n] of [[0,-25],[.17,0],[.36,41],[.55,79],[.78,118],[1,157]]) {
+      const fade=play && x>.2 && x<.75 ? .16 : 1;
+      g.addColorStop(x,tint(hue+shift+n,light,fade));
+    }
+    return g;
+  }
+  const colors=[spectrum(55,-18),spectrum(58,7),spectrum(78,0)];
+  // Precompute the spine and the two perpendicular bends once per vertex.
+  // Each strand traces a different slice of this continuously folding surface.
+  const steps=w<580?88:148, count=w<580?8:12;
+  const nodes=[];
+  function point(a) {
+    const v=sin(a-focus), r=cos(a);
+    const x=.5+.395*r+.038*sin(3*a+phase)+.02*cos(2*a-.51*time);
+    const y=.5+(.228+.019*kick)*sin(2*a+twist)+.071*sin(3*a+.68*time)
+      +.083*cos(a-.52*time)+.025*sin(5*a-1.1*time);
+    const width=swell*v*(.9+.32*sin(3*a+time*.66));
+    const lean=2*a+1.06*time+phase;
+    return [w*x,h*y,w*width*(.76*cos(lean)+.24*sin(2.4*time+a)),
+      h*width*(1.28*sin(lean)+.44*cos(a+.7*time)),
+      h*width*.61*sin(3*a-.82*time),w*width*.36*cos(4*a+.66*time)];
+  }
+  for(let i=0;i<steps;i++) nodes.push(point(tau*i/steps));
+  function path(k) {
+    ctx.beginPath();
+    const bend=k*k;
+    for(let i=0;i<steps;i++) {
+      const p=nodes[i], x=p[0]+k*p[2]+bend*p[5], y=p[1]+k*p[3]+bend*p[4];
+      if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+    }
+    ctx.closePath();
+  }
+  function ink(width,alpha,c) {
+    ctx.strokeStyle=colors[c];
+    ctx.lineWidth=max(.5,width*scale);
+    ctx.globalAlpha=unit(alpha*opacity);
+    ctx.stroke();
+  }
+  path(0);
+  ink(20,.039,0); ink(8,.081,1); ink(3,.22,1); ink(1.08,.77,2);
+  for(let i=-count;i<=count;i++) {
+    if(!i)continue;
+    const k=i/count;
+    path(k);
+    if(abs(i)===count) ink(5,.065,1);
+    const glint=.5+.5*cos(4*k-time*2);
+    ink(.64+.55*glint, (.14+.21*glint)*(abs(i)===count?1.65:1),i<0?0:1);
+  }
+
+  // Local radial falloffs instead of a canvas-wide blur.
+  function glow(x,y,r,n,strength) {
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,tint(n,87,1));
+    g.addColorStop(.085,tint(n,65,.67));
+    g.addColorStop(.31,tint(n,50,.24));
+    g.addColorStop(1,tint(n,42,0));
+    ctx.fillStyle=g;ctx.globalAlpha=unit(strength);
+    ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function star(x,y,r,alpha,color) {
+    ctx.globalAlpha=unit(alpha*bright);
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.moveTo(x-r,y);ctx.lineTo(x-r*.12,y-r*.11);
+    ctx.lineTo(x,y-r*.76);ctx.lineTo(x+r*.12,y-r*.11);
+    ctx.lineTo(x+r,y);ctx.lineTo(x+r*.12,y+r*.11);
+    ctx.lineTo(x,y+r*.76);ctx.lineTo(x-r*.12,y+r*.11);
+    ctx.closePath();ctx.fill();
+  }
+  // Dust following the twisting strands gives the loop depth between beats.
+  const dust=w<580 ? 36 : 76;
+  for(let i=0;i<dust;i++) {
+    const a=(i*2.39996+time*.14)%tau;
+    const p=nodes[Math.floor(a*steps/tau)];
+    const k=sin(i*1.417+time*.5)*1.6;
+    const x=p[0]+k*p[2]+k*k*p[5]+short*.025*cos(i*4.71+time*.29);
+    const y=p[1]+k*p[3]+k*k*p[4]+short*.042*sin(i*7.3+time*.53);
+    if(play && x>w*.28 && x<w*.72 && y>h*.28 && y<h*.72) continue;
+    const sparkle=.5+.5*sin(time*2.8+i*29.4);
+    const r=scale*(.75+1.35*sparkle);
+    const alpha=sparkle*(.3+.35*kick+.18*air);
+    if(i%7===0) star(x,y,r*2.1,alpha,'#fff');
+    else {
+      ctx.globalAlpha=unit(bright*alpha);
+      ctx.fillStyle=colors[2];ctx.fillRect(x,y,r,r);
+    }
+  }
+  const duration=min(670,max(246,(s.period||505)*.95));
+  const progress=unit(age/duration);
+  const seed=Number.isFinite(s.index)?s.index:0;
+  for(let side=0;side<2;side++) {
+    const [x,y]=point(focus+side*PI), color=hue+(side?0:139);
+    const light=tint(color,80,1);
+    glow(x,y,short*(.29+.12*kick),color,bright*(.38+.5*kick));
+    glow(x,y,short*(.072+.035*kick),color,bright*(.68+.32*kick));
+    star(x,y,short*(.031+.048*kick),.85,'#fff');
+    if(reduced || progress>=1 || (!beat && !bass))continue;
+    // Deterministic burst. Short rays give way to twinkling points as the
+    // particles travel outward, then all disappear before the next pulse.
+    const fade=(1-progress)**1.2*unit(beat*2.2+bass+.17);
+    for(let i=0;i<(w<580?26:50);i++) {
+      const angle=i*2.39996+seed*.71+side*PI;
+      const hash=sin(i*94.33+seed*16.5+side*12.1)*43758.5453;
+      const variation=hash-Math.floor(hash);
+      const dist=short*(.065+.35*variation)*(.075+.925*(1-(1-progress)**2));
+      const dx=cos(angle),dy=sin(angle);
+      const ax=x+dx*dist,ay=y+dy*dist*.82;
+      const twinkle=.64+.36*sin(i*9.83+time*15);
+      const size=scale*(.9+1.44*twinkle+.76*air);
+      const alpha=fade*twinkle;
+      if(i%5===0) star(ax,ay,size*3.1,alpha,light);
+      else {
+        ctx.strokeStyle=i%3?light:'#fff'; ctx.lineWidth=size*.76;
+        ctx.globalAlpha=unit(bright*alpha);
+        const tail=dist*.16*(1-progress);
+        ctx.beginPath();ctx.moveTo(ax,ay);
+        ctx.lineTo(ax-dx*tail,ay-dy*tail*.82);ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+// A rippling spherical point lattice, with two inclined streams of orbital dust.
+// Positions are evaluated from time so changing songs never leaves stale trails.
+function paintOrb(ctx,w,h,t,s,amount,reduced,play) {
+  if (!(amount>0 && w>0 && h>0)) return;
+  const {sin,cos,sqrt,min,max,pow,PI}=Math, turn=PI*2;
+  const unit=x=>max(0,min(1,x||0));
+  const power=pow(unit(amount),.68);
+  const beat=unit(s?.beat)*(reduced?.09:1)*unit(s?.strength??1);
+  const drive=reduced?.25:unit(s?.energy);
+  const bass=reduced?.1:unit(s?.bass);
+  const levels=reduced?null:s?.levels;
+  t=reduced?1.8:t;
+  const base=min(w*(play?.39:.313),h*(play?.382:.338));
+  const radius=base*(.965+.089*beat+.045*bass);
+  const spread=play?max(1,min(1.59,pow(w/h,.57))):1;
+  const px=max(.62,min(1.85,sqrt(base/130)));
+  const gain=power*(play?.58:.87)*(.78+.17*drive+.22*beat);
+  // One evolving spectrum for the core, orbits and free stars.
+  const hue=185+29*sin(.23*t)+11*sin(.51*t+.5);
+  const colors=Array.from({length:19},(_,i)=>'hsl('+Math.round(hue+i*7.2)+',100%,'+(64+9*cos(.38*i))+'%)');
+  const color=x=>colors[max(0,min(18,Math.round(x)))];
+  const ice='#ebfcff';
+  let seed=726435;
+  function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
+  ctx.save();
+  ctx.translate(w/2,h/2);
+  ctx.globalCompositeOperation='lighter';
+
+  function glow(x,y,r,c,a){
+    if (a<.001) return;
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,c);
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;
+    ctx.globalAlpha=unit(a);
+    ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function sparkle(x,y,k,c,a){
+    glow(x,y,k*8,c,a*.22);
+    glow(x,y,k*2.8,c,a*.77);
+    ctx.globalAlpha=unit(a);
+    ctx.fillStyle=ice;
+    ctx.beginPath();
+    ctx.moveTo(x-k*4.5,y);ctx.lineTo(x-k*.41,y-k*.35);
+    ctx.lineTo(x,y-k*2.6);ctx.lineTo(x+k*.41,y-k*.35);
+    ctx.lineTo(x+k*4.5,y);ctx.lineTo(x+k*.41,y+k*.35);
+    ctx.lineTo(x,y+k*2.6);ctx.lineTo(x-k*.41,y+k*.35);
+    ctx.closePath();ctx.fill();
+  }
+  function dot(x,y,size,c,a,halo){
+    ctx.fillStyle=c;
+    ctx.globalAlpha=unit(a);
+    ctx.fillRect(x-size*.5,y-size*.5,size,size);
+    if (halo) {
+      ctx.globalAlpha=unit(a*.105);
+      ctx.beginPath();ctx.arc(x,y,size*1.67,0,turn);ctx.fill();
+    }
+  }
+  const twist=-.38+.23*sin(.52*t);
+  const rollC=cos(twist),rollS=sin(twist);
+  const tilt=.39*sin(.53*t+.45),inclC=cos(tilt),inclS=sin(tilt);
+  const shellX=radius*spread;
+  // Diffuse, colored light suspended just below the particle surface.
+  glow(-shellX*.56,radius*.22,radius*1.36,color(2),gain*(.113+.084*beat));
+  glow(shellX*.6,-radius*.24,radius*1.32,color(15),gain*(.14+.084*beat));
+  glow(0,0,radius*1.09,color(8),gain*(play?.055:.14));
+  const full=base>120;
+  const count=full?275:96;
+  for (let i=0;i<count;i++) {
+    const x=(rand()-.5)*w+sin(i+t*.21)*base*.065;
+    const y=(rand()-.5)*h+cos(3*i+t*.33)*base*.061;
+    const twinkle=pow(.5+.5*sin(t*1.83+i*5.7),4);
+    dot(x,y,px*(.52+rand()*.83),color(18*rand()),gain*(.17+twinkle*.48),false);
+  }
+
+  // Turn the sphere about its tilted axis. Its ripples sample the 32 bands
+  // around each latitude, with the brighter, nearer surface moving faster.
+  const rings=full?40:26, samples=full?66:46;
+  for (let row=0;row<rings;row++) {
+    const v=PI*((row+.5)/rings-.5), cv=cos(v),sv=sin(v);
+    const n=Math.ceil(samples*(.39+.61*cv));
+    const start=.49*t+.83*sin(2*v-.61*t)+.63*v;
+    for (let j=0;j<n;j++) {
+      const f=(j+.27*(rand()-.5))/n, lon=f*turn+start;
+      const wave=sin(3*lon+5*v-1.44*t);
+      const lat=v+cv*(.105*wave+.048*cos(5*lon-3*v+t));
+      const r=1+cv*(.058*sin(lon*4-3*v+t)+(.074+.047*beat)*wave
+        +.045*cos(2*lon+8*v-t*.77)+.094*unit(levels?.[f*32|0]))+.02*(rand()-.5);
+      const x0=cos(lon)*cos(lat),y0=sin(lat),z0=sin(lon)*cos(lat);
+      const y1=inclC*y0-inclS*z0, z=inclS*y0+inclC*z0;
+      const u=(x0*rollC-y1*rollS),v1=(x0*rollS+y1*rollC);
+      const q=r/(1-.187*z);
+      const x=shellX*q*u,y=radius*q*v1;
+      const edge=1-z*z,near=.5+.5*z;
+      const twinkle=pow(.5+.5*sin(3*t+row*13+j*5.14),10);
+      const a=(.19+.34*near+.24*edge+.4*twinkle)*gain;
+      const tint=color(9+6.5*u-3.3*v1+3.4*wave+1.8*sin(lon+t));
+      const star=rand();
+      const size=px*(.65+near*.8+.63*star+.59*twinkle+.27*beat);
+      if (star>.996 && z>-.2) sparkle(x,y,size*.86,tint,a);
+      else dot(x,y,size,twinkle>.91?ice:tint,a,star>.74);
+    }
+  }
+
+  // A pair of interlaced light trails. The length and orbital inclination
+  // differ so the ribbons meet, peel apart and cross the limb again.
+  ctx.lineJoin='round';ctx.lineCap='round';
+  for (let k=0;k<2;k++) {
+    const phi=(k?.24:-.49)+.22*sin(.43*t+k*2.2), c=cos(phi),d=sin(phi);
+    const length=k?1.24:1.54;
+    const tiltY=(k?.51:.37)+.12*sin(t*.53+k);
+    const head=t*(k?-.77:1.04)+k*PI+.2;
+    const ray=ctx.createLinearGradient(-shellX*length,0,shellX*length,0);
+    ray.addColorStop(0,color(0));ray.addColorStop(.37,color(k?4:9));
+    ray.addColorStop(.68,color(k?13:6));ray.addColorStop(1,color(18));
+    let X,Y,Z;
+    function orbit(a,lane){
+      const ca=cos(a),sa=sin(a);
+      const shift=.09*sin(3*a-t*1.15+.7*k)+.045*sin(5*a+.8*t);
+      const x=length*ca*(1+shift*.52);
+      const y=tiltY*sa+shift+lane*(.057+.051*cos(a*3+t+k));
+      Z=sa*.85;
+      const depth=1/(1-.135*Z);
+      X=shellX*(c*x-d*y)*depth;
+      Y=radius*(d*x+c*y)*depth;
+    }
+    ctx.strokeStyle=ray;
+    for(let strand=-2;strand<=2;strand++) {
+      ctx.beginPath();
+      for(let i=0;i<=92;i++){
+        orbit(i*turn/92,strand*.54);
+        if (!i) ctx.moveTo(X,Y); else ctx.lineTo(X,Y);
+      }
+      ctx.closePath();
+      if(!strand) {
+        ctx.lineWidth=px*10;ctx.globalAlpha=unit(gain*.036);ctx.stroke();
+        ctx.lineWidth=px*3.8;ctx.globalAlpha=unit(gain*.105);ctx.stroke();
+      }
+      ctx.globalAlpha=unit(gain*(strand?.18:.56));
+      ctx.lineWidth=px*(strand?.61:1.04);ctx.stroke();
+    }
+    const grains=full?610:300;
+    for(let i=0;i<grains;i++) {
+      const a=turn*rand()+head*.47;
+      orbit(a,(rand()-.5)*3.2);
+      const plume=(.009+.12*pow(rand(),4))*(.5+drive+.42*beat)*base;
+      const x=X+(rand()-.5)*plume,y=Y+(rand()-.5)*plume;
+      const flicker=pow(.5+.5*cos(3.7*t+4.14*i),6);
+      const tint=color(9+8*cos(a)+1.1*sin(5*a-t));
+      const size=px*(.65+.84*rand()+.31*Z+.55*flicker);
+      const alpha=gain*(.41+.18*Z+.44*flicker);
+      if(i%107===0) sparkle(x,y,size*1.25,tint,alpha);
+      else dot(x,y,size,flicker>.85?ice:tint,alpha,i%7===0);
+    }
+    for(let i=0;i<3;i++){
+      const a=head+turn*i/3;
+      orbit(a,0);
+      const c=color(9+8*cos(a));
+      const a1=gain*(.64+.24*Z+.2*beat);
+      glow(X,Y,base*.21,c,.27*a1);
+      sparkle(X,Y,px*(2.1+.62*beat+.38*Z),c,a1);
+    }
+  }
+  // The live equation and score sit in a dark opening. Fade just this layer.
+  if (play) {
+    ctx.globalCompositeOperation='destination-out';
+    ctx.globalAlpha=1;
+    ctx.scale(max(w*.42,h*.37),max(h*.45,w*.18));
+    const mask=ctx.createRadialGradient(0,0,0,0,0,1);
+    mask.addColorStop(0,'rgba(0,0,0,.995)');
+    mask.addColorStop(.48,'rgba(0,0,0,.93)');
+    mask.addColorStop(.78,'rgba(0,0,0,.31)');
+    mask.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=mask;ctx.fillRect(-1,-1,2,2);
+  }
+  ctx.restore();
+}
+
+// An LED meter with dark segment gaps, a floating peak and a short reflection.
+function paintSpectrum(ctx,w,h,t,s,amount,reduced,play){
+  const count=play?54:30, cells=play?26:18, step=w*(play?.97:.89)/count;
+  const x0=(w-step*count)*.5, y0=h*(play?.86:.81), dy=h*(play?.44:.69)/cells;
+  const bw=step*.77, bh=Math.max(.6,dy*.71);
+  const tint=['#12bb91','#30e997','#71f574','#b8fc59','#f2f33a','#ffbe30','#ff762f','#ff4340'];
+  ctx.save();
+  const f=s.levels||[],k=reduced?.1:1;
+  for(let i=0;i<count;i++){
+    const u=i/(count-1),x=x0+(i+.1)*step;
+    const bin=play?Math.round((1-Math.abs(u*2-1))*(f.length-1)):Math.round(u*(f.length-1));
+    const energy=(f[bin]||0)*.84+(s.beat||0)*.17;
+    const lift=play?Math.pow(Math.abs(u*2-1),1.26):1;
+    const wave=(.6+.4*Math.sin(1.3*i+1.1*t+Math.cos(t*1.7-.5*i)));
+    const level=Math.min(.975,(.15+.37*wave+energy*.8)*(.95+.05*Math.sin(i*9+t*3)));
+    const n=Math.max(1,Math.round(cells*(.05+.95*lift)*(reduced?.4+.22*wave:level)));
+    const peak=Math.min(cells-1,n+1+Math.round(1.5*wave*k));
+    const gain=amount*(play?.46+.49*lift:1);
+    for(let j=0;j<cells;j++){
+      if(j>=n && j!==peak && play)continue;
+      const v=j/(cells-1),index=v<.7?Math.floor(v*6):4+Math.floor((v-.7)*10);
+      ctx.fillStyle=j===peak?'#fffbb2':tint[Math.min(7,index)];
+      ctx.globalAlpha=gain*(j<n?.95:j===peak?.95:.07);
+      ctx.fillRect(x,y0-(j+1)*dy,bw,bh);
+      if(j<n&&j<cells*.32){
+        ctx.globalAlpha=gain*.23*(1-j/(cells*.32));
+        ctx.fillRect(x,y0+dy*(j+.2)*.65,bw,bh*.6);
+      }
+    }
+  }
+  const g=ctx.createLinearGradient(0,y0-h*.2,0,y0);
+  g.addColorStop(0,'rgba(60,233,80,0)');g.addColorStop(1,'rgba(24,245,84,.14)');
+  ctx.fillStyle=g;ctx.globalAlpha=amount*.6;
+  ctx.fillRect(x0,y0-h*.2,w-2*x0,h*.2);ctx.restore();
+}
+
+const Visuals=(()=>{
+  const key='arithmetic-drill:visuals:1', painters={trails:paintTrails,orb:paintOrb,spectrum:paintSpectrum};
+  const choices=[...Object.keys(painters),'edge'], motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(key))||{};}catch{}
+  const options={style:choices.includes(saved.style)?saved.style:'edge',
+    mode:['cycle','hold','off'].includes(saved.mode)?saved.mode:(motion?.matches?'hold':'cycle'),
+    interval:[10,20,45,90].includes(saved.interval)?saved.interval:20,
+    scene:[1,2,3,4].includes(saved.scene)?saved.scene:0};
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(options));}catch{}};
+  let active=false,wasOpen=false,timer=null,bag=[],loading=0,visible=false;
+  const stage=$('scene-layer'),sample=$('scene-preview'),art=$('pulse-art'),music=$('music');
+  // Shuffling uses its own bag, entirely independent of the multiplayer seed.
+  function nextIndex(){
+    if(!bag.length){
+      bag=[1,2,3,4];
+      for(let i=bag.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [bag[i],bag[j]]=[bag[j],bag[i]];
+      }
+      if(bag[3]===options.scene)[bag[3],bag[0]]=[bag[0],bag[3]];
+    }
+    return bag.pop();
+  }
+  if(!options.scene||options.mode==='cycle')options.scene=nextIndex();
+  const layers=[stage,sample].map(parent=>[0,1].map(()=>{
+    const layer=document.createElement('div');
+    layer.className='backdrop';layer.setAttribute('aria-hidden','true');parent.append(layer);return layer;
+  }));
+  let current=0,shown=0;
+  function backdrop(){
+    const id=options.mode==='off'?0:options.scene,version=++loading;
+    if(shown===id||typeof Image!=='function')return;
+    if(!id){
+      for(const pair of layers)pair[current].classList.remove('on');
+      shown=0;return;
+    }
+    const file='neon-'+id+'.webp',image=new Image();
+    image.onload=()=>{
+      if(version!==loading)return;
+      const next=1-current;
+      for(const pair of layers){
+        const layer=pair[next];
+        layer.style.backgroundImage='url('+file+')';
+        layer.style.backgroundPosition=(id%2?'18%':'82%')+' 27%';
+        layer.classList.add('on');
+        pair[current].classList.remove('on');
+      }
+      shown=id;current=next;
+    };
+    image.src=file;
+  }
+  function schedule(){
+    clearTimeout(timer);timer=null;
+    if(visible && options.mode==='cycle' && !document.hidden)timer=setTimeout(advance,options.interval*1000);
+  }
+  function advance(){
+    if(options.mode==='off')options.mode='cycle';
+    options.scene=nextIndex();refresh();save();backdrop();schedule();
+  }
+  function refresh(){
+    for(const style of choices)$('choose-'+style).setAttribute('aria-pressed',String(options.style===style));
+    $('scene-mode').value=options.mode;
+    $('scene-interval').value=String(options.interval);
+    $('scene-rate').hidden=options.mode!=='cycle';
+    $('scene-canvas').hidden=$('round-canvas').hidden=options.style==='edge';
+    $('preview-edges').hidden=options.style!=='edge';
+    art.style.display=(view==='round'&&options.style!=='edge')?'none':'';
+  }
+  for(const style of choices)$('choose-'+style).onclick=()=>{
+    options.style=style;refresh();save();
+  };
+  $('scene-mode').onchange=()=>{
+    options.mode=$('scene-mode').value;refresh();save();backdrop();schedule();
+  };
+  $('scene-interval').onchange=()=>{
+    options.interval=Number($('scene-interval').value);save();schedule();
+  };
+  $('next-scene').onclick=advance;
+  document.addEventListener('visibilitychange',schedule);
+  function settings(open){
+    $('visual-music').classList.toggle('expanded',open);
+    $('show-music').setAttribute('aria-expanded',String(open));
+    $('show-music').textContent=open?'Hide settings':'Music settings';
+  }
+  $('show-music').onclick=()=>settings(!$('visual-music').classList.contains('expanded'));
+  $('visual-song').onclick=()=>{settings(true);$('song-input').click();};
+  function paint(canvas,style,t,signal,amount,reduced,play){
+    const ctx=canvas.getContext?.('2d');
+    if(!ctx)return;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const scale=Math.min(window.devicePixelRatio||1,1.65,1800/w);
+    const width=Math.round(w*scale),height=Math.round(h*scale);
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+    painters[style](ctx,w,h,t/1000,signal,amount,reduced,play);
+  }
+  let frame=null,prior=-Infinity,live=null,lastTime=-Infinity;
+  const glow=makeEdgeGlow();
+  function preview(t){
+    frame=null;
+    if(!active||view!=='setup')return;
+    frame=requestAnimationFrame(preview);
+    const reduced=!!motion?.matches;
+    if(t-prior<(reduced?90:32))return;
+    prior=t;
+    const attached=!$('pulse-controls').hidden;
+    const signal=attached?(t-lastTime<320&&live?live:{}):PulseSignal.tapped(0,60000/128,t);
+    const amount=attached?Number($('pulse-depth').value||100)/100:1;
+    const label=attached?($('pulse-message').textContent||'Music'):'Preview · 128 BPM';
+    if($('demo-source').textContent!==label)$('demo-source').textContent=label;
+    for(const style of Object.keys(painters))paint($('compare-'+style),style,t,signal,amount,reduced,false);
+    if(options.style==='edge')glow(signal,amount,reduced);
+    else paint($('scene-canvas'),options.style,t,signal,amount,reduced,true);
+  }
+  function feed(signal,amount,reduced){
+    const t=performance.now();
+    if(view==='round' && options.style!=='edge')paint($('round-canvas'),options.style,t,signal,amount,reduced,true);
+    if(active && view==='setup'){live=signal;lastTime=t;}
+  }
+  function screen(){
+    const demo=active && view==='setup';
+    visible=demo||view==='round';
+    if(demo){
+      if(art.parentNode!==$('preview-edges'))$('preview-edges').append(art);
+      if(frame===null)frame=requestAnimationFrame(preview);
+    }else{
+      if(frame!==null)cancelAnimationFrame(frame);
+      frame=null;
+      if(art.parentNode===$('preview-edges'))$('pulse-preview').append(art);
+    }
+    if(visible)backdrop();
+    refresh();schedule();
+  }
+  function pane(open){
+    $('setup').classList.toggle('visual-open',open);
+    if(open&&!active){wasOpen=music.open;music.open=true;settings(!$('pulse-controls').hidden);}
+    if(!open&&active)music.open=wasOpen;
+    active=open;screen();
+  }
+  return {pane,feed,screen};
 })();
 
 function validateBackup(text){
@@ -3433,7 +4102,7 @@ $('backup-file').onchange=async event=>{
 const SoundUI=(()=>{
   const key='arithmetic-drill:sounds:1';
   const choices=['glass','spark','arcade','pluck','click'];
-  const prefs={level:45,enabled:true,sample:'glass'};
+  const prefs={level:45,enabled:true,sample:'spark'};
   const buttons=[];
   try{
     const v=JSON.parse(localStorage.getItem(key));
@@ -3550,23 +4219,25 @@ const RaceRoom=(()=>{
   function selectTab(next,update=true){
     if(net||view!=='setup')return;
     SoundUI.stop();
-    if(next==='sounds'&&tab!=='sounds')returnTab=tab;
+    if((tab==='solo'||tab==='multi') && (next==='sounds'||next==='visuals'))returnTab=tab;
     tab=next;
-    for(const item of ['solo','multi','sounds']){
+    for(const item of ['solo','multi','sounds','visuals']){
       $(item+'-pane').hidden=tab!==item;
       $(item+'-tab').setAttribute('aria-pressed',String(tab===item));
     }
     if(next!=='sounds'){
-      const place=$(next==='solo'?'solo-music':'race-music');
+      const place=$(next==='visuals'?'visual-music':next==='solo'?'solo-music':'race-music');
       if($('music').parentNode!==place)place.append($('music'));
     }
+    Visuals.pane(tab==='visuals');
     if(update){
       const entry=cleanCode($('join-code').value);
       route(next==='solo'?'':next==='multi'&&!host&&validCode(entry)?'room='+entry:next);
     }
   }
-  for(const name of ['solo','multi','sounds'])$(name+'-tab').onclick=()=>selectTab(name);
+  for(const name of ['solo','multi','sounds','visuals'])$(name+'-tab').onclick=()=>selectTab(name);
   $('sound-done').onclick=()=>{selectTab(returnTab);window.scrollTo(0,0);};
+  $('visual-done').onclick=$('sound-done').onclick;
   function role(creating){
     host=creating;
     $('as-host').setAttribute('aria-pressed',String(host));
@@ -3588,7 +4259,7 @@ const RaceRoom=(()=>{
       if(validCode(entry))$('join-code').value=entry;
     }else if(hash==='teams'){
       selectTab('multi',false);role(true);$('race-mode').value='teams';modeText();
-    }else selectTab(['multi','sounds'].includes(hash)?hash:'solo',false);
+    }else selectTab(['multi','sounds','visuals'].includes(hash)?hash:'solo',false);
   }
   window.addEventListener('hashchange',readRoute);
   function error(message){
